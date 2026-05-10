@@ -1,0 +1,617 @@
+<!DOCTYPE html><html lang="zh-HK" data-theme="light"><head><meta charset="UTF-8"><meta http-equiv="X-UA-Compatible" content="IE=edge"><meta name="viewport" content="width=device-width, initial-scale=1.0,viewport-fit=cover"><title>[2] YouNB | Butterfly</title><meta name="author" content="Jerry"><meta name="copyright" content="Jerry"><meta name="format-detection" content="telephone=no"><meta name="theme-color" content="#ffffff"><meta name="description" content="Here&#39;s something encrypted, password is required to continue reading.">
+<meta property="og:type" content="article">
+<meta property="og:title" content="[2] YouNB">
+<meta property="og:url" content="https://butterfly.js.org/posts/younb/">
+<meta property="og:site_name" content="Butterfly">
+<meta property="og:description" content="Here&#39;s something encrypted, password is required to continue reading.">
+<meta property="og:locale" content="zh_HK">
+<meta property="og:image" content="https://oss.012700.xyz/butterfly/2024/11/butterfly-docs-changelog-cover-8.png">
+<meta property="article:published_time" content="2025-12-05T09:03:23.000Z">
+<meta property="article:modified_time" content="2026-05-10T04:47:14.992Z">
+<meta property="article:author" content="Jerry">
+<meta property="article:tag" content="Hexo">
+<meta property="article:tag" content="butterfly">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:image" content="https://oss.012700.xyz/butterfly/2024/11/butterfly-docs-changelog-cover-8.png"><script type="application/ld+json">{
+  "@context": "https://schema.org",
+  "@type": "BlogPosting",
+  "headline": "[2] YouNB",
+  "url": "https://butterfly.js.org/posts/younb/",
+  "image": "https://oss.012700.xyz/butterfly/2024/11/butterfly-docs-changelog-cover-8.png",
+  "datePublished": "2025-12-05T09:03:23.000Z",
+  "dateModified": "2026-05-10T04:47:14.992Z",
+  "author": [
+    {
+      "@type": "Person",
+      "name": "Jerry",
+      "url": "https://butterfly.js.org"
+    }
+  ]
+}</script><link rel="shortcut icon" href="/img/favicon.ico"><link rel="canonical" href="https://butterfly.js.org/posts/younb/"><link rel="preconnect" href="https://jsd.012700.xyz"/><link rel="preconnect" href="//fonts.googleapis.com" crossorigin=""/><meta name="google-site-verification" content="NdIUXAOVyGnnBhcrip0ksCawbdAzT0hlBZDE9u4jx6k"/><meta name="msvalidate.01" content="567E47D75E8DCF1282B9623AD914701E"/><meta name="baidu-site-verification" content="code-pE5rnuxcfD"/><link rel="stylesheet" href="/css/index.css"><link rel="stylesheet" href="https://jsd.012700.xyz/npm/@fortawesome/fontawesome-free/css/all.min.css"><link rel="stylesheet" href="https://jsd.012700.xyz/npm/@fancyapps/ui/dist/fancybox/fancybox.min.css" media="print" onload="this.media='all'"><script>
+    (() => {
+      
+    const saveToLocal = {
+      set: (key, value, ttl) => {
+        if (!ttl) return
+        const expiry = Date.now() + ttl * 86400000
+        localStorage.setItem(key, JSON.stringify({ value, expiry }))
+      },
+      get: key => {
+        const itemStr = localStorage.getItem(key)
+        if (!itemStr) return undefined
+        const { value, expiry } = JSON.parse(itemStr)
+        if (Date.now() > expiry) {
+          localStorage.removeItem(key)
+          return undefined
+        }
+        return value
+      }
+    }
+
+    window.btf = {
+      saveToLocal,
+      getScript: (url, attr = {}) => new Promise((resolve, reject) => {
+        const script = document.createElement('script')
+        script.src = url
+        script.async = true
+        Object.entries(attr).forEach(([key, val]) => script.setAttribute(key, val))
+        script.onload = script.onreadystatechange = () => {
+          if (!script.readyState || /loaded|complete/.test(script.readyState)) resolve()
+        }
+        script.onerror = reject
+        document.head.appendChild(script)
+      }),
+      getCSS: (url, id) => new Promise((resolve, reject) => {
+        const link = document.createElement('link')
+        link.rel = 'stylesheet'
+        link.href = url
+        if (id) link.id = id
+        link.onload = link.onreadystatechange = () => {
+          if (!link.readyState || /loaded|complete/.test(link.readyState)) resolve()
+        }
+        link.onerror = reject
+        document.head.appendChild(link)
+      }),
+      addGlobalFn: (key, fn, name = false, parent = window) => {
+        if (!true && key.startsWith('pjax')) return
+        const globalFn = parent.globalFn || {}
+        globalFn[key] = globalFn[key] || {}
+        globalFn[key][name || Object.keys(globalFn[key]).length] = fn
+        parent.globalFn = globalFn
+      }
+    }
+  
+      
+      const activateDarkMode = () => {
+        document.documentElement.setAttribute('data-theme', 'dark')
+        if (document.querySelector('meta[name="theme-color"]') !== null) {
+          document.querySelector('meta[name="theme-color"]').setAttribute('content', '#0d0d0d')
+        }
+      }
+      const activateLightMode = () => {
+        document.documentElement.setAttribute('data-theme', 'light')
+        if (document.querySelector('meta[name="theme-color"]') !== null) {
+          document.querySelector('meta[name="theme-color"]').setAttribute('content', '#ffffff')
+        }
+      }
+
+      btf.activateDarkMode = activateDarkMode
+      btf.activateLightMode = activateLightMode
+
+      const theme = saveToLocal.get('theme')
+    
+          const mediaQueryDark = window.matchMedia('(prefers-color-scheme: dark)')
+          const mediaQueryLight = window.matchMedia('(prefers-color-scheme: light)')
+
+          if (theme === undefined) {
+            if (mediaQueryLight.matches) activateLightMode()
+            else if (mediaQueryDark.matches) activateDarkMode()
+            else {
+              const hour = new Date().getHours()
+              const isNight = hour <= 6 || hour >= 18
+              isNight ? activateDarkMode() : activateLightMode()
+            }
+            mediaQueryDark.addEventListener('change', () => {
+              if (saveToLocal.get('theme') === undefined) {
+                e.matches ? activateDarkMode() : activateLightMode()
+              }
+            })
+          } else {
+            theme === 'light' ? activateLightMode() : activateDarkMode()
+          }
+        
+      
+      const asideStatus = saveToLocal.get('aside-status')
+      if (asideStatus !== undefined) {
+        document.documentElement.classList.toggle('hide-aside', asideStatus === 'hide')
+      }
+    
+      
+    const detectApple = () => {
+      if (/iPad|iPhone|iPod|Macintosh/.test(navigator.userAgent)) {
+        document.documentElement.classList.add('apple')
+      }
+    }
+    detectApple()
+  
+    })()
+  </script><script async="async" src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js"></script><link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Titillium+Web&amp;display=swap" media="print" onload="this.media='all'"><script>const GLOBAL_CONFIG = {
+  root: '/',
+  algolia: undefined,
+  localSearch: {"path":"/search.xml","preload":false,"top_n_per_article":1,"unescape":false,"pagination":{"enable":true,"hitsPerPage":8},"languages":{"hits_empty":"未找到相關內容：${query}","hits_stats":"找到 ${hits} 篇文章"}},
+  translate: {"defaultEncoding":1,"translateDelay":0,"msgToTraditionalChinese":"繁","msgToSimplifiedChinese":"簡"},
+  highlight: {"plugin":"highlight.js","highlightCopy":true,"highlightLang":true,"highlightHeightLimit":400,"highlightFullpage":true,"highlightMacStyle":false},
+  copy: {
+    success: '複製成功',
+    error: '複製失敗',
+    noSupport: '瀏覽器不支援'
+  },
+  relativeDate: {
+    homepage: true,
+    post: true
+  },
+  runtime: '天',
+  dateSuffix: {
+    just: '剛剛',
+    min: '分鐘前',
+    hour: '小時前',
+    day: '天前',
+    month: '個月前'
+  },
+  copyright: {"limitCount":150,"languages":{"author":"作者: Jerry","link":"連結: ","source":"來源: Butterfly","info":"版權屬於作者所有。商業用途請聯絡作者獲得授權，非商業用途請註明出處。"}},
+  lightbox: 'fancybox',
+  Snackbar: undefined,
+  infinitegrid: {
+    js: 'https://jsd.012700.xyz/npm/@egjs/infinitegrid/dist/infinitegrid.min.js',
+    buttonText: '加載更多'
+  },
+  isPhotoFigcaption: false,
+  islazyloadPlugin: true,
+  isAnchor: false,
+  percent: {
+    toc: true,
+    rightside: true,
+  },
+  autoDarkmode: true
+}</script><script id="config-diff">var GLOBAL_CONFIG_SITE = {
+  title: '[2] YouNB',
+  isHighlightShrink: false,
+  isToc: true,
+  pageType: 'post'
+}</script><link rel="preconnect" href="https://jsd.012700.xyz"><link href="/self/btf.css" rel="stylesheet"><link rel="alternate" href="/atom.xml" title="Butterfly" type="application/atom+xml">
+</head><body><div id="sidebar"><div id="menu-mask"></div><div id="sidebar-menus"><div class="avatar-img text-center"><img src="/img/loading.gif" data-lazy-src="/img/butterfly-icon.png" onerror="this.onerror=null;this.src='/img/friend_404.gif'" alt="avatar"/></div><div class="site-data text-center"><a href="/archives/"><div class="headline">文章</div><div class="length-num">31</div></a><a href="/tags/"><div class="headline">標籤</div><div class="length-num">12</div></a><a href="/categories/"><div class="headline">分類</div><div class="length-num">6</div></a></div><div class="menus_items"><div class="menus_item"><a class="site-page" href="/"><i class="fa-fw fas fa-home"></i><span> 首頁</span></a></div><div class="menus_item"><span class="site-page group"><i class="fa-fw fas fa-compass"></i><span> 頁面</span><i class="fas fa-chevron-down"></i></span><ul class="menus_item_child"><li><a class="site-page child" href="/archives/"><i class="fa-fw fas fa-archive"></i><span> 歸檔</span></a></li><li><a class="site-page child" href="/tags/"><i class="fa-fw fas fa-tags"></i><span> 標籤</span></a></li><li><a class="site-page child" href="/categories/"><i class="fa-fw fas fa-folder-open"></i><span> 分類</span></a></li><li><a class="site-page child" href="/Gallery/"><i class="fa-fw fas fa-images"></i><span> 圖庫</span></a></li><li><a class="site-page child" href="/talking/"><i class="fa-fw fas fa-comment-dots"></i><span> 說說</span></a></li><li><a class="site-page child" href="/link/"><i class="fa-fw fas fa-thumbs-up"></i><span> 示例</span></a></li></ul></div><div class="menus_item"><span class="site-page group"><i class="fa-fw fas fa-book"></i><span> 文檔</span><i class="fas fa-chevron-down"></i></span><ul class="menus_item_child"><li><a class="site-page child" href="/posts/21cfbf15/"><span> 🚀 快速開始</span></a></li><li><a class="site-page child" href="/posts/dc584b87/"><span> 📑 主題頁面</span></a></li><li><a class="site-page child" href="/posts/4aa8abbe/"><span> 🛠 主題配置</span></a></li><li><a class="site-page child" href="/posts/ceeb73f/"><span> ⚔️ 標簽外挂</span></a></li><li><a class="site-page child" href="/posts/98d20436/"><span> ❓ 主題問答</span></a></li><li><a class="site-page child" href="/posts/4073eda/"><span> ⚡️ 進階教程</span></a></li><li><a class="site-page child" href="/posts/198a4240/"><span> ✨ 更新日誌</span></a></li></ul></div><div class="menus_item"><a class="site-page" href="/messageboard/"><i class="fa-fw fas fa-comment-dots"></i><span> 留言板</span></a></div><div class="menus_item"><span class="site-page group"><i class="fa-fw fas fa-language"></i><span> 語言</span><i class="fas fa-chevron-down"></i></span><ul class="menus_item_child"><li><a class="site-page child" href="/en/"><i class="fa-fw fas fa-e"></i><span> English</span></a></li><li><a class="site-page child" href="/"><i class="fa-fw fas fa-c"></i><span> 中文</span></a></li></ul></div></div></div></div><div class="post" id="body-wrap"><header class="post-bg" id="page-header" style="background-image: url(https://oss.012700.xyz/butterfly/2024/11/butterfly-docs-changelog-cover-8.png);"><nav id="nav"><span id="blog-info"><a class="nav-site-title" href="/"><span class="site-name">Butterfly</span></a><a class="nav-page-title" href="/"><span class="site-name">[2] YouNB</span><span class="site-name"><i class="fa-solid fa-circle-arrow-left"></i><span>  返回首頁</span></span></a></span><div id="menus"><div id="search-button"><span class="site-page social-icon search"><i class="fas fa-search fa-fw"></i><span> 搜尋</span></span></div><div class="menus_items"><div class="menus_item"><a class="site-page" href="/"><i class="fa-fw fas fa-home"></i><span> 首頁</span></a></div><div class="menus_item"><span class="site-page group"><i class="fa-fw fas fa-compass"></i><span> 頁面</span><i class="fas fa-chevron-down"></i></span><ul class="menus_item_child"><li><a class="site-page child" href="/archives/"><i class="fa-fw fas fa-archive"></i><span> 歸檔</span></a></li><li><a class="site-page child" href="/tags/"><i class="fa-fw fas fa-tags"></i><span> 標籤</span></a></li><li><a class="site-page child" href="/categories/"><i class="fa-fw fas fa-folder-open"></i><span> 分類</span></a></li><li><a class="site-page child" href="/Gallery/"><i class="fa-fw fas fa-images"></i><span> 圖庫</span></a></li><li><a class="site-page child" href="/talking/"><i class="fa-fw fas fa-comment-dots"></i><span> 說說</span></a></li><li><a class="site-page child" href="/link/"><i class="fa-fw fas fa-thumbs-up"></i><span> 示例</span></a></li></ul></div><div class="menus_item"><span class="site-page group"><i class="fa-fw fas fa-book"></i><span> 文檔</span><i class="fas fa-chevron-down"></i></span><ul class="menus_item_child"><li><a class="site-page child" href="/posts/21cfbf15/"><span> 🚀 快速開始</span></a></li><li><a class="site-page child" href="/posts/dc584b87/"><span> 📑 主題頁面</span></a></li><li><a class="site-page child" href="/posts/4aa8abbe/"><span> 🛠 主題配置</span></a></li><li><a class="site-page child" href="/posts/ceeb73f/"><span> ⚔️ 標簽外挂</span></a></li><li><a class="site-page child" href="/posts/98d20436/"><span> ❓ 主題問答</span></a></li><li><a class="site-page child" href="/posts/4073eda/"><span> ⚡️ 進階教程</span></a></li><li><a class="site-page child" href="/posts/198a4240/"><span> ✨ 更新日誌</span></a></li></ul></div><div class="menus_item"><a class="site-page" href="/messageboard/"><i class="fa-fw fas fa-comment-dots"></i><span> 留言板</span></a></div><div class="menus_item"><span class="site-page group"><i class="fa-fw fas fa-language"></i><span> 語言</span><i class="fas fa-chevron-down"></i></span><ul class="menus_item_child"><li><a class="site-page child" href="/en/"><i class="fa-fw fas fa-e"></i><span> English</span></a></li><li><a class="site-page child" href="/"><i class="fa-fw fas fa-c"></i><span> 中文</span></a></li></ul></div></div><div id="toggle-menu"><span class="site-page"><i class="fas fa-bars fa-fw"></i></span></div></div></nav><div id="post-info"><h1 class="post-title">[2] YouNB<a class="post-edit-link" href="https://github.com/jerryc127/butterfly.js.org/edit/main/source/_posts/[2] YouNB.md" rel="external nofollow noreferrer" title="編輯" target="_blank"><i class="fas fa-pencil-alt"></i></a></h1><div id="post-meta"><div class="meta-firstline"><span class="post-meta-date"><i class="fa-fw post-meta-icon far fa-calendar-alt"></i><span class="post-meta-label">發表於</span><time datetime="2025-12-05T09:03:23.000Z" title="發表於 2025-12-05 17:03:23">2025-12-05</time></span></div><div class="meta-secondline"><span class="post-meta-separator">|</span><span class="post-meta-wordcount"><i class="far fa-file-word fa-fw post-meta-icon"></i><span class="post-meta-label">字數統計:</span><span class="word-count">6</span><span class="post-meta-separator">|</span><i class="far fa-clock fa-fw post-meta-icon"></i><span class="post-meta-label">閱讀時間:</span><span>1分鐘</span></span><span class="post-meta-separator">|</span><span id="" data-flag-title=""><i class="far fa-eye fa-fw post-meta-icon"></i><span class="post-meta-label">瀏覽量:</span><span id="umamiPV" data-path="/posts/younb/"><i class="fa-solid fa-spinner fa-spin"></i></span></span></div></div></div></header><main class="layout" id="content-inner"><div id="post"><article class="container post-content" id="article-container"><div class="hbe hbe-container" id="hexo-blog-encrypt" data-wpm="Oh, this is an invalid password. Check and try again, please." data-whm="OOPS, these decrypted content may changed, but you can still have a look.">
+  <script id="hbeData" type="hbeData" data-hmacdigest="eb9064d2ab54ca349f85962d9589d19f8ea75a7fb8bd406ce05c49fd97acf21e">e8eac0e95b234a74adaf16bad9857e7f8431ee2cda23aa63319931d2997fe9db2c9d474a7bcbd976071be1d2945dc67631240a52d150324f1986302aec51f09f74f62fbcd69bfca4ac02ac67a10a288e1c3ce9ce211963aafc1d8a1478483ee2c7f23116206fafbf09c1d0019b6b9f4a6d90bf1c36b0ee6210ccac1a6e4f50c3aea6a1382fa1ba422a89cc46553710b4f86e5eda021311773c33b57491a6bd8ff17b82cba1a017d90e13a06501f906807c22b518f98c71a3c988a8268f6a9a2e3aea92b4a53b50a3e1a8408656be9769be3d20793920556ba5572d68520ce5ae494ca47fc0acab2edb2ed520a6df9b7d97b52f65dd2bbfcdbee50d28a6ebed4e9666e1320f42e3283ca2dfb9fdeab526eb1f05a7fc3f55869157109d6ad5d6ce46dcaaf5982de395a16b8cab25b91acdd3e118550197fc2617024bd0af9857192d42cea543c0f4db904faf20150b381d9ab7cf07e873b3f95a02d546b1705654cfb34098842941fe81d8de36d53a076c659a819d39f81a602e41a7e0524181327c269e2b4db9cbeb2d01259fb4231adf66f18550107def056c6dd95c65c3a1f28a69fe5959a6e5b86cc97ae0c502ec1fb4e99368be77a319aee068e253eaff4afa9d03f3ca9a118424b7ffa1d8285b0e47c9b2ab1381db83889d933a1a292cdf838215393dfac34fbd7c390b332d1b4cc6c50297da8aad3954d2cf8745244c48276ec3949e2bf54ededd7ae33966a129159c20722677dcd7bd03ffe8d0f78141b0c476814b400fdb345442ad7cf13d3bc2755aea04c78768a3dc305fbe643f88613d5fc554f4ff43d57db14eb7cdc4cce9a176c526cbab37e9ec5d92c5d441d91de6f93f6f81916f654606d67d6a84e1646729d90e7d5b153641fdbebc4710a6c2b8da3180db6377282c6a43466b49450622ab701bcf8df24a09d07ff531cff2492610bd133b9436a9f36d42a1fea0335e78d8f8be2fbf33e12e190e609bce107d9853997ea1bfb481ab0f20df6b5cacff8311e01e7475a369fa139baf89e9e0fc9e404b6bafdbb67eb45b250fa396b0c0fe0750d98c9ddfedf9b1d603a2b5dfaff752c7a9b2bdb32f7002d548131208eeff4943a3a117a47d093e11f999a1be3df98ce5f27d2e5496042de5b4c48f06c86e84cad71624853c6a8f1f43e2cf36b6072a5eaee14f6cb5030e46e19c68ba19f61e0768ad5dd33d896be31d7acd80aa86f1a37793aefae76371f49a3de814d21c0f1f04fc22684fb421e25b9a1b26809d4764cfdee337ce9263acedee660ef1f215e6bbed985f5322df6bb9f1a8cb882fc80ab1b65d9afe25cb3cfb4dce7d64f6e82f718e5eac067cf24b99f7676a26953df141a877bdd7b53c423481f7834bef0b066e09e489028a3514f6cd1673fb8bd869485e78f3395e908f57fe337b14d8d54999c3e97306d3237a7d243f47713b5adca412c34609ca7363145ad48a6704af442077dd0b492db9d4d44cceeed1041056172852ae11abc7edf8163fdabeeb5c1d3821531931979159e2db1d6bcd22c30d955ed6f5c79a3f6ee6decdc3150cfc773dad238c42ec4669b757a1371a24968305f78e3732beca8a1f6b27352b3e8ed9c99700e0600d9a603025a2a59c60c7d622d2fe5757de94b319867e885ac6a29c0b5851145d12dd2c928692e5b0a97920fb194f154b093e09229373e594cb69f746fbc8bb231c58ae63e66ee555e65a8763d7ff9f9275979cce1a7af78d9abc13bd7307d2637027c1b130520840bdccea8f1d5cb471db6cbbeb101f24553739129c0e460dcc97d57308221d448251e2c7a9be2c1362b43b829cb79e4de668590dc5673af8628f0c5ea06dd4f259ca2f3caaf23eb91447f217d6be88fbcc9062b9a5af1716f2918b8c17c4b36e6ee6125688cc8cf13665eb8e60d44fc1bf5f91dd3352b19300b0e5b37f808114c57ca78cec8d8a9597b7f07c91f800e905456913d83a5a5d0c6146280f846229b15beca9f4bc94d9b52a189797032267e05757b18899e7a7204911cd5dce215be9964869d817ec5fc4c4ce2b6a8d1c0026c9a90962a42668c989403c2b8f810825cc4743879b50c4429f0b3cfe65b6cf2d0bd802de8f5e140cd0b6252f68cab9a2564cbe7f3c75bdccfdd1cc5ff6eda0dc2400f3e8f268ac3bdab753d37aa16c78871a7adfa83f817555f8b9ae3abf5559a1ce19aa153094c827757dbf8496bbce36c47059ac75163bfd352b170c735c301c58a1f9b361d8feb93b7a19ad7eaa0859e8d7445a0cf2292b588c6212822a9e32f6a527b58e54ac5cf5bec1dec2685f33c5dd923f6e2593f4e2267d53613d991d14b4db0c8f7e2c9505ebce19e209578bfd01d6657d62dd9ab87ff0bc31f01a98b56317d00d6b7942e0af369152768d36af68fe6512ea0368dbf65b15bb6b0be4c01e0cb7780e349dc1611856b780391ffc47d0202d88ca66d64e45b8c244d5c4865514769bcc8e4589522f6ddcbca15039560ce88b253a1741c8ae373c8dc8d7f1d98970cc1734adc977c35e02e13249b25035bff606964492e5b764b1c6e7068c46a3781798f2282c7710c405f23b3e2eba25cd17f751407d8b7c96177acabd8655549b55470499e154d39b15e3640a2188656de1d97fe1a78f44552ce9e0cd39498167bfb3b8ca262f375653ffde846909ad6e3654bfe36382a4a87d192a4885858bd947097f81f6b7b2c06920e34c7de01464070dcb40b13a87d1fa4f1f7d28d1a4b4b0fe2f1fca5143512c0000615ca1f424140f508209064b01c94ef22684d6912a057d251ba2a53f15d7b26b609c582e8f19c0678651aabc817f24a95a029253668d73e73ac5be0397ca24b9546c4aa9fd00b3d5365390809219f45f12dc5de8a605a5d9078394b6b94cd287ebf7f370fb24c7aca05386a32c316409b03fa3b2ed094331fd0deb89cedd916117437b18bc30c0120dfa56b998302ec91605e52596d1e28129c46f054c83f3587cebf63a2a89fdbaef061ade7421cf3defd3c8da8fcdcd6349c71893f92d1101b2321fd5af159028d710071c0af5f0a09c16e552297248422ff60c69c7d7096f4f5ebed585336a12678681314dff45d67ee8ad70670ab9a142609b5109c2d21703cdf7810684c224f743c698ef7484fdfc01c45f2cc09554c0d8a46ff94938d41a9d2a2d9a128e570a5d15d0a083917f872ec5044574dedd8b0c8adec0d71dc226d4a8d69127bfb33f4d5167e75592511c7f437b0a63a001c5a5d82459aaa81cd852fcd8c9b0d46dc09d6512fa1477143fd9af64c304bc1ea462af7e73f3bb8eb27da97890904ef5b10ec7791393f9481450fd6bd213657d05bea1933f457a53d9826591fddd939dbd2172be0e0f14ea78a1d79d7561a8fccedf63a2bd3814271b349d9a5dc500aa79c0003dd5d06f7c6a7dc53e81b8941ae2dfa7885f4dcaf8a25090ae1ca92c9baaf51319d90e22f195a4cf42e6af8fef3154c4aefc4fbea63f6d5d2d424731853d9e0e9339ca3d0a40ef23070f2526b3cda9405ce77742814d28ed6b209a8697062b77e178ca7c8df0ab7cac17d31b978c311ca78484842f96e2fd4a8b3ae2c96f5e7754a7cc1c433ceb41e9f3834a17bed4ebc56112d3cbc205e60c49ce7b232c7bada409109418a590692337550a2bd59c5b9f2052df4f2794ffa43b2c8304711cadb2a30a22ed631ad6c9969ea9a24a3e918a9733b34732a822a7187af34a7d70280b299eca48bbe80689501f459c08d8ada632b6da15462b17202becd4b16516116146506b0324286bf79c20249f6c327baa374f6a9c66d1ec1c0eb08a71f6bf28afdffa2d0b21d20b13cf1cdac851f35e9ea663660e1efaf265dfc548f6a7470fe32d311e3757984ebc5486276c42ab802c5ca8e20a2a4c0c5e31ffecb6443e8d2eca0057be1dd539b17c2001bc9edec7b9e9f672184818aadd394ef71cd59a19c9cfe5728dfba2ba08bdf70b2af8da790e279be9ab8ac3a5a334d1216f215ed09a7df1381dd27966029db007b0170d5c44d8f17b0dd94fa63080b7ecd68b7fe2d0060732d189822bc7cf5b2a3aa35f6ff866c0b031ccf2e8fdab3d3c27f3064b1cbccd054e2b612fc5bca673f170e2b833fc87c0df9a941ec98420ee701862b0607062fbcf9dbddf2e856bf13c95cdded66917dd2913351da61451b36fc2852fee073b5e0e952abc72f776ef10c17f6350e8eec140f23ed6fc50e06e8c660558000a83982318ab50b05f191b9da9ceb5650a5986a842d4a6c081cd452d30485414a1860ffb28fb50d9cb1e2a0064f1f832c9f50a72977f1aca5b2bea07ad774654271ba2213eca0c27c252f348da3967c6938b009e8b8e42743acc51b744f1c9e389201d6088ab14530950a129db07d066fc58be52f194cd48c242e2e5b9ccc703b6b620423d96cccc183369d8801bb750ab44eecfa47b979d0a89663bd08c19740bfa385dab5e2d9092106ca8e5b0632183cba23db1e197f68638ec59e434188dea5c69a8eda9a9e154424ededa94d235cfc4f86d7e9b4da0619478de9532d76065b11abc530171df2cba1e49a2e6f62f1a0fb433be45df935d731ea4096c9162d61c81cce21052ab65101b0757404551c0f420e93d82d93d62bc7eecf062ca3771e0d2aef9a987eea0f1773aad43546180eb5be9eb8de7a8058c5a6442635f5e7650cec83aa48f0752b512cbee540599700e6982ebe1dcf873a5bec7d567593a6ea5ad79a15a7f6eb402dee33b0f3dddf9a9b0d2384254eb3b176071dd0849aa8afa10e4bc3ce26bae580282c807e1fc7031bc43ca98d3f788ae20e803faddbbf56010464a99cc981a9154f3627c4adef4a6f7202a1104f7705622612c073998d36deb58bc5c5d943306cc3b588f910281cc0f5a84cce174e251a8ed1d1693c921775f9b30e89e16f856dfbfecccb802e18c396d448466a8424db4837b8dbfccd99270ad016f9edc122b3009fd7fcb7007b68ab40f3ab7c2e6e172d834826cdc9e3930d055c1fc32d15470544f773c3bd0af21861a1b9f361d58f98889de838a96f94d24260569e5e7ac16bea8c6635a9f8c16e8613b0954a5e1644c367422919a387f95b10443a4a237e7e99e7b4561131e8848cb4359c7aa8ae750e9638a7d2a76453bb2c7df91ad5c222650916563335475adf773887cef13911b7e9ce13a538288da59ff4c83e2cfb60c290a967718bb80a05434b20a211e865150be4cca088aeeee77816fd203e4246c52b2ca10bfefd9b727942247e4a2be34b494ba1224aadd8d13c6493c207aad86f8d429fc4489b0364f7c8e4da1501618fd7e9897bb9f65e523075063f6a18ad65a96a6cb62efa2078fc3c95d763ff8f08d16ce9c44ebb930bd39b957ee7947b5c767b604197177bd0e943cf922d77ae5af077d6af18592062cb9cc3e43becec44f1a592aba3d1ece1a33b0c67ca3c6d38229e46dfbb7ed0250606a55979bb7bc25c49e21b8be1b8fbf8392c8052efb427693636e9479c3e83058e97b61b43440b45c8bc65ec578e198d5dbd21d0bb5ff8e449cd193c438261fa026e4aea273baf85c05385ae35b70e8f5f257cb98784749fc9b59158ac0f0542345448ba023faf9ebeb5492b79321f5f655754b4ea7e9587b9a112a323c34062cdf7171a9601799a193aa306aa94deaac266c9d71e68bc571cb70b32e0af929eb6621bfa65573e04263b6fec4fc9e6828a81ddf15701eea4be5b04137836aca6cf6ecc5a277c3cda23a9fbfcba2c27983d648899df4dea30b0b4a2dffd205e02cb4f96b851991397f093c50deb33fb7b9d188c599a3ccc4daab2a54ccbc79a89e59afc8710fcea7164929d4894afd47b8290b9eb86dda883f5c4c1e024e3213d7654d4a4d809bc1493393972bc52e610a7d7cdd6edeabcbd57cb8e50be72ef07b8ddf723da5394d232fc15dcf6d5b25d9cbe9751b051aef64a9d5e2a329d2eaeef5575a6885e86dd1a903a62345bf8c31f599007ccc43e87f9cb0af6cadbcb701f36f6393d1aeb19404243fb592703356b2eb07de72f0a82822f9ac5481350980014c906e2fc70031561410e8c5107349230edc99dd76a8710c43e67df840d5ec8ca797f055c082decbb27f8ae25e528e4fd79eca154c8abf03ff0a224c5fb148daca13f6a1a21e1df619ecddab8dae2a8debce5ee3cae5d2114dd681b8b4e5c61b3da6889a13a20f10dc37e9796b2cccfd282dce6226bf97f5b01a3c26cac46656806a27d72317a5e90fe1fe0cf379cc9fad231be576c0b71b4ef7ce3e8c410898f00153b7fed3f86f9ef742dcc4881bcf9739ced6578ecef82ae9e7883285778f5befa9c2d31c82271a97582be51fdc61c4c44b68e113e3adfe5c08a9f7a6f2214bff8e6aac5e7fed03fe5b3d3fc06738d4348362c110d1206e934c240a597691771b92061ce0afe0f67761f224c5f2a613de1fdaa0943fb2bf4757b541ef070fb3db0bf23e52f4d92a89f7853aa525837fb4aaed68d2cec2602cbef15b3f61a34a931527d0903995a8484578ccfb3f27fbafa28540104ab225300d4887f372df433456998dd2cd4b490d2627d917e82dea08be1862338c1e3a3152dfd765e38f6a733b039f2130a5b04e0c8a08c70e19b4f2c1f88ee48ceaa321bb09d074d6a05cb72a7ed561abbe5be4ccfea42db3a8efe0a614a76dfc073c6ec95655d200e8b4e2e2f1da4d5142a0d4beed0a5d16f4a3b751f749093386e46975c89f244bbd140990d08a516d37ead88f189f3879848b45faa872aa1aaa95f5dcf756e17d7bda22ad0a504f7457b793aa005bcd9cee7a31b1b7cb01c2ece0f3b70c569d60fe5b0ab0472119bb66cf1249d845853dc029332c486a833ff325126f00d138405bbe07fcbe6a71142168e38ad0df7427dc82d0206310b83e6b1f9742a383dd94e28597f7189e6cbec78786bb578c44558432d78c3ba2287eeb6fb58a3a5f47cff725995828badad663a8ef0d18e2382fc2452bf35cb1a1598996f176ff68d675a3563bafaf54eed544c866aeff2aef3f2c4fba294cbc8bf7b6bc2eadbf3860ed9e6babf4c792ffd1053241bb31aed955e01c794685dca6a31ea29bdca68dd5d166b852aacee46a42503f9ed43ba688cfb5638f5799fa373b7c5f4738d040d24e240e8f402fc7215538ddcf73ba67d2d8973e95aa562ebe533f609e81bedb4e623c2a39dadacc0c40e71b916c13ea01d98533d5f175ee9f191f1484c3ed690f63836910f42d2cd9315c583b4e3d7c8e3d3786fb41f3d66e2ccd03bbee11bd3c5f47f7d0c04a9d3c4cf2536a4f7fbcb62c098df4fa48db6d84ee1e5299a1c3db031bdb212ccabd4c6a745d7ed086119a625e479b7bd19880d5f17badf374cb4f0126e9bf0fbdb3a23879b373199acdaaa6449faaea3d3a75ba23972e35275ef63f850a4cdeef5462e7fec0236d8427b31e270c0a73d8f813a47c861acf61708f873a02d717d3f63d96fbac19b770f735bfa3884d89b5ed834509396366ce361a484f93afe00828c3d5e494f62adcb2ffb6333bf9ff3d8605e6521c375c4233679f8d5b263e4bc193c7b28edfd53fc7bbc11130f8a6ca61810878964cf81f1c77a8d02eb93bfa4eeb62ed159b45e2edf050effee76b0d531fb188dbeb784430fabed5ef32994a7ddf2e8ec8aa0b823bdff818bc6dfe6ff6ad2515254827be928a2584b54330532dd67ecd65a2c64e62b49ca2e12f67be3d340544f78b9d24436142b57e1d2d213a66c7535ac39468b0954a5e71ba72220cc2cf9e18b934d24e04b4744669455e7682a4d67236d185bc02c04fec4543e6227e99bbda60bddb4502645fb8d2af2862c6c3be970bfbbe67db9f79b6b87369281dae48dc079f52e96bce3b316c1fc759881f8281cf1b0c03fddd2ed5f81b3e6fcdd4df262a065c6f7930f4e030e90b8bf7c505b6bbdf19e058f9166fb1eb1e2bcabd55c7fbdaed1d6bbd91ddac20204d966cf32ffc80d71ef7ce721cf8819b2949c43a5d1c1618fa7f81bbb253cc391d7055829fe4ff22b2bcdae7c0a78f9f1720aa8048051920fba54cf4c984936482451a4a674d1fb4cb610fc1acf98bf16fe71b7062d4e26a61bb4fa353a16d626cacf684ea15ebea27dc0ac5dfe1083732c4a44b089647dea8572e40ccc87bf06f4245ec8645c311ff6c0c37d62f34e191dce80ac5adbf53679c03e953428e98d6ce2b05586dfa4341cca1a370e90602076e4ce21f09f5ebeda649257982a84331690725cc0dd490f120a7891e96bd478fd87af96e27f1bd2c03a0a04dba4a1e8ebc53583bc6b0be9e3728bf81d73ab5b90e5e9fbcb7eb3dea45147b024a67137f36e3934ecdbe0b127b53521fc52420d30bd9f4ba7d666d30f2f58717678fffb87d2dcef64c20def8a988af3933028ab82d601ec0dc7ee5f15fff6d6544eb7c231f1501ed3815b745a37ef7b5b9f76bd2da62c6679e36deb40a0eee943aa3fb8e38399ff800ebd423da6ea7633dedcb67360877f9a61ad29407b17c94be8f163c0eef67e09302ecf4d8c7173edce09d163c9efd00af8e42d057b7d50c7fd5178380e0ec1e74415c34e14637b65741b7dbb0e6b924ab582600b429f76e73bd4a5110d414a269e810dac2fa16ee7cc2cdd2b4e889c83805c59d387a94dec51bd1bd69bbd821233500964c61fc4e0d58219f836630d60a24e03e49ba8f807f9793954ae44b87a9ad5e74a32bad9064e938ffc86e426845a40d3cc3f347a392e826544aea78ecebb05f1dd5186919516041f6e1eaff59d8f41f9bfe629c51ff33525c63b3c7b5026d6fc3363501f4229603886b89f5da6de2556063ef14794ebc5ec64e7f4a40fa7ca8e3b57c2de2809178b025ab2f6717942f6cadf2cca83dc6edd8355e232ffd234d5ee145d140b577db10b00d4d1a1823ef13d96d1aaf0bbf030e07fd2005614341514fde88bf30d83bff91c6478211155d725dcded04f567baf66c2cf87a4cd9c477e01758336db4133d038d2280a6b9302fbbd582906178222379ad34a48165fec0a8cf12680785aac3a4c103410c890c3e5ed4e64aa27d3410945e3fc5e8bda17c4688069c27aface9cb63908432126dce11a192aca629f5d702dfec1b68c52ab573e04ff2507e86d8c5a78fd2cdae051954bd9464ad3ab7c381d503c0265f5931675cdf7828e9870f5babfee74ded1ea7749ca778b3b8e7402cf4c954980369c211ed248e710089774592e6a59b580805593dda1e5be0eb8bc4d97ec8f65be149f826a8fa01a9b4b02e8c7642515f42202a4e79ead9ca0d5dc8172d9f0abb88dcc3a2390be79c70565e51695a9839d6287554033a50a5d2ac153498ba1063ea50a22de45ec955463bc00c8f1b1fd57afcfd8a925a786412a13ed47f6c549a4a158bbc2c24209eb08e32fc970b40c6b672a22a35c655d6307013a0dc84d1d36aaa80bcd00a01e1d0b6e9c547219af8dcb6f24d7099ffdd8dd3c17e96f0e1d6772c4c58aaccd25cb2314a1e1cf883562434ad47be05240f4a9851fb9c9f116d5f0e727e525b3a44bfa2d622bc72b8d218461f68f1af8f5cc0a5d1be3cd45cbf5d8fba57516dcdb8b8a86db88814ed9d3d051e0f0611dd12c8049c0f38f12daa1e656e2409070dad5c454c399c58a8e714a5ad811137578712fe1a3924675e5cf034ea5fa1c989b1ece301eee573df07c9a56f9b5a689ef0133d6c6310be96d197114172c247ae517a7227227103909c86f060f77571d54f6d5e6bb4f61efa393f6cda335854a4973a5859982e604b745c6cc2cb8355c6565fe0a90455b62b15623801ebb0d2b8902df2b579dcb09362582b00c62ef3fb81fd4171d26cc5f21fdb66a110d5baf10209c008e2e29aedfa37ddfe0618eba39bac4b67d8f21ace8ca2f47b9d7641eebc2ef0c6dde9e690026a642c0566ec4f4354dadbe2252dc44fcb0193817d601bdc1b410ffca8a28361cc25c75fba49f6e9130012aacfbd7cec1f541aab671ac8890ac1858d140adbfac9e3442bcf0121fa9a4467646fb2417e35826413e62f5e3055535fa2e95696fb9a48c8136af488be84753d6dc3af62eeefe06d6e2dec8498a071253c490905be8edcaaeafcc1582c467cc0a526c5721bfa44eaba673404b024e1b5e10ca989a4cfa22f84a052e0ddac1195f057819306cc8c01feacecbfe0802a213ea8c7b1f86a0c3de2252e58a48c6078ccc88a9e35f5a85976ba793b11b9dd4859e3f9cf0f39e8020669ebc26614dc780e184f4a8e78964959c7716e5a2b4c681baaecf3dd1aa25e547fb65798d226e7fede3b7bd877bda5df1d744a465d43710f0626eb1a5c2682f25cf0630a04299fa93a05be5d304869b4cee9e00a9b9c5342f3553ce43c72f8c0011c9b1c690ba4d094389bccdb3368f16f2f3ca3bcd4941f97dfd25f2e8e9dfb968061774814963d63f3229e53bf6cb4f99cdcd74c21bf6f8f919d4ad521ff3cd7502b4d36c70bdf66610f2d05933db6621ea34d79836e55fa52f838fc6493109006a28251016c719f4a22ca36a7a804b4064798715d1e0c69354a4905063ad662301676b35167247c708750979a1322e99961c00dc5efba1ed749c75c2c120c7aeb75026cb17017fdbc5d44aaa07c5cbd40360c2b56de7436d6eded51c9a40f6faca42a2c5ece60e96a0a18b7a099fe08c0f64eeb30d4b30655b3a1314607b411192f38b917aba90dfb8f23cac010665e57f878a37950bf4eed94e68ee9f7040c9c2c1a293c59435bcc312b91436406b1b5269304369df5bcdc01dc8534b447d7d6993176b2da9cdf8b6333c31398437c19d17aee16979900ba0f2ddab6f3f66cc653c56408a3b38291457760dd94f3bfda3d098539fd76eaca3d19b6945338c017fb52be94909481960eb2e3f26daf819492d4b84aedce524912e61645b7a77eb2da1d5158deb95eacdc1fcfb4e34c1665867a5676e8638733e09340df811f9d87d880ecc2e7c79d322b92cd1ccd2522ff1d1348fd3bfa0e453290306bcd775f4bd554dd5d57e0e330bd3da7bd59359f63382fb50ef08f7ce6f8812b63825034cacd9c1e51ab5c174f07c9719ee417f7a1a7c330054364eddc1228b4af103afda707422551a274580fffed2f066b183bf5e175ab5ed888febe06bea7c4d52ef145cfec50dcbe543aeb2a0921bc4a824025e6594f0f9b428f2d8ef0ea9ff5ee4b9e8f3067831b9dfd624725dfeaf831b626ab0a3402b41b1528f9dc65028902975237aaf4727cab5afbc30196606575c895f7b76af642cec1d67a1114f4b35355f9f6005e510d95fef5e71d2157a46d60bb37a15ed0f0c2a1bf9081b917ba6b68e4cd364940908288c543da92802b77eee86aa9aed0a3dcbdcd1bea4b40334514f935367dab55cf53cbe113a3a4accfc2ddcbbe86e60314be91f70b3df14836ee45624e804b7fd5a59c5e4e69e77c2a9f02f781a3300f92383476760d30d816bf178b33eabfa9b0de2217fdf04081a15175997140fa4102f6cc7379915a52a21dace26b92da1173e51a8afeeed49dd0df085edf482d5e81b332f5712866c02b6093af9473da4c7cca4c4a9791bbbabbced7e4da06a0164ba44d0cd4d6210a4144d6860c92ab6096fd458bc57b1f470a942db94916243d50566259a7510ccbdc20ff21d54672f5ad09970d46e3160261f38f3b3503331c2d990bcfbbc1d44f3d98983070c5f03fd9f1cba0933d6032cc75c61d1cd72647cb74872e891a04eab6d1f29aabe8150c711ed4ca9fd06336e3d6b71d848228bd36176ac7798b601818900af181fc490f42d50be229268a7805b0a0eecab3d97eeccaaf617404ddfbd18a2897ac51c46f9f24b8cba6c8e981d780ffeaef588de298dafd3443474ecb067d77134d518ba3b746878a3182e14ddeb8658b0b447f4afff242785b663a8bef53a15323eefcd7174cbc1d7de424ab4fd6ca62768712c61ddb1eee8b0e17d0ee9ffad44c159007e29184430ee162d781f4d5b70d42560f89d44390f7403c355b5c0f4dd19fa8fd629b59b0cad6d73d841199f05cd419bc2bd0a8fa93214166a19d060004f70749d16377fda0af9295f372967ea8b4ee4ffa850667230d0bda870725833a390f24e70e745a6d5c67db904145a1b843a658c6d95237995cbe4f5dc2653da22d3b9d0e66171793aaf18973c4e2a3ce6b33d83cca414bb9e8a0109022db4970212b3e79bc63705847a9dcdb13737994757a1e5efad9f41682a691139f56c58ab5b07ae2bc4e9ddb6a91b7fde09e14b849a75f99b1e118a887234c99d36dc9a02b2f7ef1802cbe489b04c83acb874a9272f5f7670e03a966b0d1df999651b478e4367a9fce8fba8aac5e1b9daf653ba853224d64a8d9d5e880ab990f662038e601ed3f0e66900d74684a21819fde1864955024e8d97ab7f82427d79f9a962729f850bd2c61a73aa5003b4ced286460ba8a1f604ba07ae64f4ce830a587c9c5178677287d32d3a54b59bf08976607e36e1bb19975df8a18e1c9380aac598b202a1d88af653150e7a074dfb1f8125aff58588555913bcbd7f09e353a7c3420ceaf90eada8e2d41052194762976b82877499b8f8204dc5007eb32b6a08c7657cefae3d3f4e9eab7aeb519bbe47106c73115e2a8cc3d90a7d2b6da1b6ca7d9dc654442647b0cd5d01b76f2bbc0c2f8f91520d13a402c7fc0b24af2a106517d8fa280d5256bd48bc4da96e208f4d3985e295b41d91f17f89e1d3569e9460a9d6c28d5adcebe87d81bcc5bd81ed645ba0e8bfece298a558464e3b633c8d937209772b7b7620aab736728d05770fab9a45d8e5b02246dee7538a6a264426e5d33a720456ab1b5412f17aca1e92c350284bd89f4e31b4d56ffe1520c41af85389437e6b54c166ae23e91455f45b3237e754ea8684ccfdf187f732dab38a599edca49cb433130dbe5d6852cf0be5a10b5b01160ac9fc0d5f30e1573c0c5a2ae4cf0806ca07a2ffc909f719818cc9f22abe7399d31a6ae4e1b8780447bcdb7eda16b9176793bddc6c41f64ce2a572719038582956b55714124f83745b6c49e174b3ea4a0446e812d5274545ac269f65f8f4ce956f9eb238bf204d55cba4e8c27ab045770dd95bbd0cf999a7a5d29dcad33f3f21397faefd2765d1b0febebb65629f657e88d890894d45b94f08ba812e5988951458c5bc340d224d1c3c9d8ebae04ea8772badcbb12b5bd3956fff1db1a94b10ccf5e2be639caa9a07e2d078f0559626db99e0f5b1f2c16bbe6535d5737b16e97a8794add4914d79a8c5359172cb5510e378c9f0533caf12233561299238947d4bdb8591ef58c2234531c582bc920b0c73c2997dd4018595ffce4719a5c32c51318449bd5de004821c5ce9017824b474f53c925e15feb8d805818b840a3442f5956859e366393458e43afb1176fb1ea0e98a26977961ecf2f44d2d8b57058bef68911f839bbffef6a00e8d3c542c06c96da7e83940b0de54421b66f5ec4e3ff8269791513aad7697766fe8677e3b96d666fe4d2d29f368fca3242fdeda301552801a1f2990df253369a752b56a0a167ea7d7c95efeb1eab4fe2bffe2c3575c8d179f6b5c37b432f90bc6d17b9e2c34f632b30b1f02733c6f57828d02dc6a8d57e549bfbb5a5112d291812bb3697a5fcadef4e29da3cf138096dfea117b08d172eab6b0a3211afe7a9985a4335a26948e4e2a184bfb509a6533eaf76dbc07148e3e28aec2c9a037609ee55962fd48cfd0b0cfd1da63314e65852c483c48b1bbb40e2c40dab466c0c370a448889293442cda36d07a4e91da35673ea016caabe05b60c8a8e2e6417cf384548fd9c102c473f9f78e0a5392f0261662b57fcde0e810893a14077e5b554efd37301750da7899c14a1f4f234d305a82e39d5ca569bf223628b976af8d4523bc78c8e6a521ac6c5ef6fbf25c678b604b1a94112dfd913fe7bb53ba92891b712569ef7c64cae71ef6fad5c6dba56870429c76d8ede53ddd94af2a894fbd032358d9b64479362b1d6ff42e24d2858a47999594d62103c66c965ac9017137b23d9992bb65f746167830506066222d17a43b1aca6f92bbf7cbc0dbee8d9976b276abcae80f640a175f63ecf77368ce57ba0ee9e3430b1eb245021b05faced18efe30e80714236287883020d995c7894f5152284ae39eb4e3723519271c1e480f03ce262811f6dd2de060897f1390120ae049a0576b3a35ae371718b98a1854809c7ab124b018ac5450cbdfca7d88feda40959bbcd59761fe39393ff1f9435f747ababa87345374d79f03bcff49b9e90d8fcc89116049905f24286befe81d590e9f311668f45863fd77c45e8268c8742523010e0a48f540d0c43ca437ddab617a4a2b9a347bbced8f41883946fe846f5478510a721823fbb2b317121c885516f28ebc7827fa4496b8e36b70335d293ff1f2667c4e0550c2da3e5ff5b86ae270b7be5c0361df8ff29d17114bb6596cb145c8e98a6c0756161c8379b3afbdee112675a8b9a52ca33829ee0c5faf63b21623c9b9cb2347400867212648a33499fb5543dc5a6dff719b0a2e3999db17fae2901b3ac6a6261b8c3e60db5837ac3a866561af55e10d156c7e5744fff37c56f798f194b29f818582a4e3998e56ddc3a357ba2eb65cb4abec819c5f607e0ae5da922e58f1b37e31776a7b5a5a9e97b6cb28b29bae0567d88fd71487625ec48ca6329b901deba7de00f24d939975bbd45ad1ce941354b737e37a8a720e2203bddebe2404c50507373fd98543470c8bcef244d4f4aa20461408edb0e9c2eb4622d9f02225374311db7ee1329040d9009054fd587a5f035172cddc1e5d9b132521fc568bb3ec2e51a4ef77edbf521b12f7b9978b4932e243f0c2f3c7d8ae35a7c14d950f4ece4ff42a1eccfdeca17e46596d1d38c9677c4cb021516836f85ead0e0073ac0ec33ea3c21d9a954e6a60938ff103633d21720cbec04db98e8e9f3a6f466b9cdc7b0cdf4549e398ca9cb3f9de07595a82f9222477a75af221b9c5e27de6a0d1183e0d12ab11b97eb04a19bf46ebeb6833a8a9b43842c444697ced1a27c62215d4153165f135873d8c6cdceaa41537b9c56402a4b8ace9fda4bfb48ff0a8f8dd647f8c9e53ac2d31d5aef6bc539da9c52bf1a4d8bced09e31f242a327817fd1b573c63caf29b61e556cd270b9e4c525cd32e8f947f9421dcb7c3ff867cd39aee570a44b0bf6997214cef9bce47f630cd630ac2af229867b5c58a2eb81e0605e88ff6e9bfd235baaacf321f6aa8688289ce16546dffb2cea610c4e5139a134785f57e8b5e7d89b40b0cdbeb948b2f71b493b90ce41d4d255785c1fa49e28ca12979512f616254f4a35b7956127c89e0bea2ffe1b9aa0dda25296be841a30c0b87b76700a0d57a4f6edba84866e574d0978f9f975adedd499c9ba853d51525418dcf4e84d3509a8df5c10f21cf21a187c235f15c8efedd2e8827facc829ba9747a1855927f27d4300a1f859c810681d59a29db036c6ba1d5774dacbac9b9b834cceff69c8f26fad59a0bab8e68452f109a21813e9a9653dd0faac3c2e00fba2438ac765ffe790d0609e7f65210bd7983f8899c2e591c8e2cf0141fbf0f4664c98e0249963078f1f3d3175e9fca07e4e29a4cbcb0a2095c55b8b35b7568b3fbafd190047d7493cb867ac349ccd75f365c6996049cb626cfe59211d60c03dd665837a98fcc961668188f3d8a58c9bcbe882d05699c60d93f190866095f0c961bfce0233d0f8c2c04935426b53e480da71495eadc066d81f67b7eb1ed3b1624d18bcbe03b9934341599ebac978e90881aea3693be955d2687e641c79e3b266116fb48fcff43f35599aae7ecacf21fcdae4fcd838f6bc0b0311d443ac3a2ecf7e18ffe022940369c4a7ba67b06b382c1f5a6b8e8a8ad485d724c6e19e0d3fbcaae48b7b6be80bcef0cf16f4d500283492291b7ca15fd48d04efd99470e202d90eba88432667764ee5b42e7e6555c05846f75687861593f63ead8032270aa90131d03388f7640aa0a021971aa7d363c85b3f1207ea5c1f3c96307d93283ea7621f881f1341f8f2273ced22c7fec21a5b16309ad2e13bd74635c7acf5e1a0f7bd83c7520c2db6bb799aabb7b9dd583bdc49e09c757a3aad91815dcdad3cac24929ad0fe9a1488bd61e3bd68e5061eb9ab047d058cc052c6f2f34de4640ab989734b10c19d71d4453df5b2853fcd36478bf493409814af0169bb8817b77388da9bad9346b7ab824cc4927e48fb1b1770cef85d6ecc54115a4e444cfb71a7a7419407f7596d28fa0b91f9fb2f5ef64519de51e169c16a7cbc0f72ce4b2d9c8373bcc5a2f17170d7efabb22ed320bca65b892df27f31eda941d81d0178e2da2b4db1d31843faf0a7c599173c86d5a2efaf4f62682749e01d719f76dd299ddfb55e0751e69e55eeb1004b79b2a8cc3da4b9fc398f661cda3bf59def459b758f1c5b0df19f6e6617c349a430537fad7ede6838082dda6521dc232a5d00aadb9fbed76b35bf0875e3dee29d3cd2c661526b0ffafb358eae1f9cf1a5bacab018064900281956474425aeb1fd3ce2861d7dc6fdb4c9579320ba90566442d4726e4b460d030b333c2dbe56c353feaf67b35f2fdeb257bd72a1ce80f5cdfa0e65f7035a2d280f9ef948c50e50cebebd47245187ec653adf829d1e9dca8aef2f75966fb19d422444f7b0707047a8426e0847743d63d1abd389043577f9f181d33c920f58f2354fb040c6009ad81f6930ad7dd51cc18ebe251efb83b77ba8d25b75427c5b95f13e15d4ca428ba35b74c27ee2f56c249ff9f541592e0b46f2958234b35c2a5b864592cc181daebd43e763abc636ea89ad7f97f167e4d9062b15ff585fabb1fb88338ba5ccad9e360f88b9f095e79a64ac3937c56686a212d66387abf102dc45123cdf85f7db7789466f09f50660b2eff643c8203b799bda358e3f7a649a36fe63d693c388af97c47be0503dc9bf7fc155a2dbc9d8cca10eff43a1e4ad6c858bf99a3dd46ac5e9c78854efa7898e0405b120846933f66cb15d310ef10fac3502ffecc64749dac9190c746c791219c4dc8714a1abe2fcab56ddf9ae4431c73619efe30ac0ad235484d3e26b6f902b0960445ff5fc124f1afde7f798dd8b966e5b5145b37edce2db887947ef1e5c1f29237959d0d42029904abed0f6f44c2d0b8495d1cb8e6c1c67a6441d056adf361939be7b58cb2bc6341d33b3d4489feef8208d542c82fff9b7c075dda77b7fc058fa88cdebaf5e2504a9ebafc1084d3c984d5d9bc548beebcd5c115fd7301f46b46bb625d630e4e12540673e08b37896e941abca5062d780a293b7e1ac67139a83ee61f00bb3611f869e11f12b2307aaab00ade535dc4e30784136cbd4cb34ecbb2870c9b11e9d80a8fde726db0c301c72c1bbcf8ebc3818d9a5b2e6a1b3d0e9f6f687e67bfa079c193e6a781998dd80a925f8fe69fd2d2b289ba78d74d2868af720755a75fdc454c5180001fe7bf3217d79c3df157f2a4a7f1da9a08fffcc0d5ea4f00e87fa00dfc575a94d123cfc73c23ad7c1fc41cc0a8d03a7ccac0effeeebd6f1a514dbcb1b13e07c55dfe3940c72d3598c88d69addff1e6b5d6b17e3869533f1e9c62303d48f7792338567f5431d24bf04b0c4d1baf3260e64bed646f8d3da302cc8a30e96470566936e469631b7bb00bc50af19064bdde19cdef7efc1462a23851482bb11c490a0fd3e5235e4a39ecbe1e10ef06cb485d1cf99e2dd9eec82474fde18e4efa7a53a71027aaef8ab41bf32d006cbc130251ded639815ef8081a7aed468fa1d1f31ce78db36a5d653cdfc002cfe42fd71c834e29c6120ac3eed1bef9c95d1eb7000e1fa484b15d0b9b98b6f0e4158e28c1e83a2f4d746c7150b0c8b6df05d0ab771ca0fbec3cbec49723cce716a61046247a97d9c41de33ac6eb1d323588542f87fe05dde6cf3f2fbdaee9f90ce1f4bbd760d18064c59fb0adf5227731b7fcdecd2c1c21458137be3c543d5d7b6cd477956e1d07c1fdc8bcb594e9c40a8c54aeae6b825c30f5acf337b1f84b4d6bd56ce1da109ccd6b113e4c73ad28ccf0f47a8c88645b6822e63df3f2519ede5d3283f92fff96115fe17772841fc9f32deb6d60d2ec786dd834ff046ed072f8fa2c9d203a4604c03b4d29c8856aa998efab8b7f0d566e9a82f01cedd9ee6241b801ab31f26998d104d1ff1ed678f7d6c9c3683c07f91d02bc957c1f043dcc12fdd47556f83de5b11fb1f413fa0fa1527ad1ec59c92d7e56e0f290862736130b8aa03f9b7bfd9fb1864ef19c8e4df5f2d9677cd41b87df5b791329e0763aaa885e9c38197f9c9d083d4dc9bba4d74fab866f178503b0f120f2d08f4c38a7eebd8cad2fd28aab666ab08812f931436081063d90d473170ae84374bf99fd621e1c1029548c25aaddd83586d75f4e8bb79d3f25431d9cfcbefbdc81ddbc37e015abb6981a570e24228112f81d7ca4784a3b21c592cb80b87dc82858512e61ebc05a909dc247e192449b10f5cb529d36bd9e42fc5a9e005a1a54c6f586b46b52e7976b3a784b52632b4e5def8c1a82009f0f3366d2cb4bb3fa9b80e67ed63bca525323d7d1560df22b376b66338d0b1152eeb0edd4d861a13311b90b0f12408e262f91e1c9229b9c2994c68d68397ce96ed9a62cb677c681a45e870b0975e2e52beb1b44601cb691c35c576d77695c97eef49769964cd3493e970cd8607dfdd2e57de58434146d9922a48c1d22329b398ce2e9624221a88b62dbb3dbecfbd0231b27c5204c0a748317a7f61f4eff598631c2b1e1757c527b3f913ed880144f5751e39359ffc6025bc979c758e40d9aca50aea68d404a34f3e82ed799a7376bdac72fdb368ee9682d8847f897d8aa13b48ec21603321fac9eacd0f85eb71bc13e7601fecb78fc846d75af1d880022c23e7930e2f25d527fa8f68c876a520313201caec03a8066c18221ac0537095b93697156863ab55d52e002ab0e795e49a05af1233d351f4c9b85b51c1debb1146aa8919b34b029ef0aa7ef98dd1997336d9bd574cb236e07e98eb289b6236d9d79e127f677216b0d0dc57816c0229bdcc330b148ceb26bac89dc89b5b47fc7bf92b6a198772bb81054e19b9113c223ad75dd5297c118b9adba8ea40c101f9ea65a31cb2fffa9c8bb4faeac784b875beccd399481282255d6e57fb81d8eb349ee01517957745720af99f48af7e457db55ecdfad592d0c69bda2b5df4517d39da0804b1fa3e4be57508cdd088dc78891b6674bbb045bed7d947f4617921a0e272bb6616d6a5878e9591c9ae8463d85f07d861bc96462d98310097ce9cfd5f297bd2f70f488b45db9a81ba411ee0810fef9c975d74d912fbad68ce742d1ba3246e5845e38a806df90be92fb921161dcb9e9715c6b7072a30b112f8af294e5d7c3d05cd8c47a971c7d723006bcd3b2fd80be223b3e02f722816f5fb6013cb63e69df0c68f9739b290a85ab09c378cd55e7391829bb624fd016f61bc2c94f44063491f20ae92f22ce47be0da6234cc97637d089eb878bc20c7e249fa52014b5df1cc372ad1a1f5536f3809d7fd76d3858aab6e29c367076cb0cca40659b9aeeb9a225ef919edfed680dcad499eb04274fc79b1db726f0c262d6891145130d3f9fff2b60d5dedb618ec19c27fe0978b7c7db4e649e66b41e09f144ec47955a4703bfbb3ec83b9549ccce3ee298bb252c290b00618b57a77194379df300f9a1fac1947435dab9c2b9ddd9f1b7996c22e1e9bf1438eb7e9f00eddbdd7d9c11a0d674b3ed2f8a288708c4fde4b316845b94505057278445f23048a99dccd5066872bc59dbde34813a23fc8c66b960aa842e95f0316e7d158b25d8deae81b8a3625b51aa1f429b9a0ab7678f2e275741dbcde179fe200c9590b54637fd6c880a00aa00819ce4a3dbc95fcae06c1e4b34295b142a34c5c2574b2300d82f7696b2f0b71cd0ebb304e07f5bf04dededf587c1ac6e69000c9a1636ea3e258c4fa2945875659b76c1fee00381d727067e4bfdb09ee3a7b637caaba38448858a359774dcd5d9664ed69d441f49de482e88268dea55e972e5f51da47c667258090</script>
+  <div class="hbe hbe-content">
+    <div class="hbe hbe-input hbe-input-default">
+      <input class="hbe hbe-input-field hbe-input-field-default" type="password" id="hbePass">
+      <label class="hbe hbe-input-label hbe-input-label-default" for="hbePass">
+        <span class="hbe hbe-input-label-content hbe-input-label-content-default">Hey, password is required here.</span>
+      </label>
+    </div>
+  </div>
+</div>
+<script data-pjax src="/lib/hbe.js"></script><link href="/css/hbe.style.css" rel="stylesheet" type="text/css"></article><div class="post-copyright"><div class="post-copyright__author"><span class="post-copyright-meta"><i class="fas fa-circle-user fa-fw"></i>文章作者: </span><span class="post-copyright-info"><a href="https://butterfly.js.org">Jerry</a></span></div><div class="post-copyright__type"><span class="post-copyright-meta"><i class="fas fa-square-arrow-up-right fa-fw"></i>文章連結: </span><span class="post-copyright-info"><a href="https://butterfly.js.org/posts/younb/">https://butterfly.js.org/posts/younb/</a></span></div><div class="post-copyright__notice"><span class="post-copyright-meta"><i class="fas fa-circle-exclamation fa-fw"></i>版權聲明: </span><span class="post-copyright-info">除特別聲明外，本博客所有文章均採用<a target="_blank" rel="noopener external nofollow noreferrer" href="https://creativecommons.org/licenses/by-nc-sa/4.0/">CC BY-NC-SA 4.0</a> 授權協議。轉載請註明出處：<a href="https://butterfly.js.org">Butterfly</a>。</span></div></div><div class="tag_share"><div class="post-meta__tag-list"><a class="post-meta__tags" href="/tags/Hexo/">Hexo</a><a class="post-meta__tags" href="/tags/butterfly/">butterfly</a></div><div class="post-share"><div class="social-share" data-image="https://oss.012700.xyz/butterfly/2024/11/butterfly-docs-changelog-cover-8.png" data-sites="facebook,twitter,wechat,weibo,qq"></div><link rel="stylesheet" href="https://jsd.012700.xyz/npm/butterfly-extsrc/sharejs/dist/css/share.min.css" media="print" onload="this.media='all'"><script src="https://jsd.012700.xyz/npm/butterfly-extsrc/sharejs/dist/js/social-share.min.js" defer></script></div></div><div class="post-reward"><div class="reward-button"><i class="fas fa-qrcode"></i>贊助</div><div class="reward-main"><ul class="reward-all"><li class="reward-item"><a href="https://jsd.012700.xyz/gh/jerryc127/CDN/Photo/wechat.jpg" rel="external nofollow noreferrer" target="_blank"><img class="post-qr-code-img" src="/img/loading.gif" data-lazy-src="https://jsd.012700.xyz/gh/jerryc127/CDN/Photo/wechat.jpg" alt="微信"/></a><div class="post-qr-code-desc">微信</div></li><li class="reward-item"><a href="https://jsd.012700.xyz/gh/jerryc127/CDN/Photo/alipay.jpg" rel="external nofollow noreferrer" target="_blank"><img class="post-qr-code-img" src="/img/loading.gif" data-lazy-src="https://jsd.012700.xyz/gh/jerryc127/CDN/Photo/alipay.jpg" alt="支付寶"/></a><div class="post-qr-code-desc">支付寶</div></li><li class="reward-item"><a href="https://buy.stripe.com/3cs6rP6YA91sbbG5kk" rel="external nofollow noreferrer" target="_blank"><img class="post-qr-code-img" src="/img/loading.gif" data-lazy-src="https://jsd.012700.xyz/gh/jerryc127/CDN@m2/img/stripe.png" alt="Stripe"/></a><div class="post-qr-code-desc">Stripe</div></li></ul></div></div><div class="ads-wrap"><ins class="adsbygoogle" style="display:block" data-ad-format="fluid" data-ad-layout-key="-fb+5w+4e-db+86" data-ad-client="ca-pub-8919908724705274" data-ad-slot="5978969231"></ins><script>(adsbygoogle=window.adsbygoogle||[]).push({})</script></div><nav class="pagination-post" id="pagination"><a class="pagination-related  no-desc" href="/posts/youmemo/" title="[3] YouMemo"><img class="cover" src="/img/loading.gif" data-lazy-src="https://oss.012700.xyz/butterfly/2024/11/butterfly-docs-changelog-cover-6.png" onerror="onerror=null;src='/img/404.jpg'" alt="cover of previous post"><div class="info"><div class="info-1"><div class="info-item-1">上一頁</div><div class="info-item-2">[3] YouMemo</div></div></div></a><a class="pagination-related  no-desc" href="/posts/address/" title="[1] 地址"><img class="cover" src="/img/loading.gif" data-lazy-src="https://oss.012700.xyz/butterfly/2024/11/butterfly-docs-changelog-cover-1.png" onerror="onerror=null;src='/img/404.jpg'" alt="cover of next post"><div class="info text-right"><div class="info-1"><div class="info-item-1">下一頁</div><div class="info-item-2">[1] 地址</div></div></div></a></nav><div class="relatedPosts"><div class="headline"><i class="fas fa-thumbs-up fa-fw"></i><span>相關文章</span></div><div class="relatedPosts-list"><a class="pagination-related" href="/posts/4-10-release-notes/" title="Butterfly 4.10 更新日誌"><img class="cover" src="/img/loading.gif" data-lazy-src="https://oss.012700.xyz/butterfly/2023/10/4-10-changelog.png" alt="cover"><div class="info text-center"><div class="info-1"><div class="info-item-1"><i class="far fa-calendar-alt fa-fw"></i> 2023-10-08</div><div class="info-item-2">Butterfly 4.10 更新日誌</div></div><div class="info-2"><div class="info-item-1">破壞性內容 更改 rightside-bottom 為 rightside_bottom 12- rightside-bottom:+ rightside_bottom:  重構 gallery 標籤外掛  寫法變更  默認為滾動到顯示區域才加載圖片  更改依賴， 由 nk-o&#x2F;flickr-justified-gallery 改為 egjs-infinitegrid 12345  CDN:    option:-      # flickr_justified_gallery_js:-      # flickr_justified_gallery_css:+      # egjs_infinitegrid:   更改 ClickShowText 為 clickShowText 123456789101112131415-ClickShowText:+clickShowText:  enable: false  text:    - I    - LOVEeeeeeeeeeeeee    - YOU  fontSize: 15px  random: true  mo...</div></div></div></a><a class="pagination-related" href="/posts/4-11-release-notes/" title="Butterfly 4.11 更新日誌"><img class="cover" src="/img/loading.gif" data-lazy-src="https://oss.012700.xyz/butterfly/2023/11/butterfly-4.11.png" alt="cover"><div class="info text-center"><div class="info-1"><div class="info-item-1"><i class="far fa-calendar-alt fa-fw"></i> 2023-11-24</div><div class="info-item-2">Butterfly 4.11 更新日誌</div></div><div class="info-2"><div class="info-item-1">內容 適配 hexo 7.0.0  修復 當瀏覽器不支持代碼複製時，提示不顯示的 bug 設置 click_to_scroll 後， 點擊標題中的鏈接無法正確跳轉的 bug 切換評論時，控制枱報 loadOtherComment 沒有定義的 bug  優化 sidebar ui 微調 避免因為沒有更新配置而報錯的問題 更新插件版本  </div></div></div></a><a class="pagination-related" href="/posts/4-12-release-notes/" title="Butterfly 4.12 更新日誌"><img class="cover" src="/img/loading.gif" data-lazy-src="https://oss.012700.xyz/butterfly/2023/12/butterfly-4-12-release-note.png" alt="cover"><div class="info text-center"><div class="info-1"><div class="info-item-1"><i class="far fa-calendar-alt fa-fw"></i> 2023-12-29</div><div class="info-item-2">Butterfly 4.12 更新日誌</div></div><div class="info-2"><div class="info-item-1">內容 適配 Artalk 新版本 card_post_series 可配置標題顯示為系列的名字 cdn 的 version 默認為 true  修復 當 front-matter 的 toc_number 沒有值時，toc_number 沒有按照主題配置應用的 bug Github 最新評論獲取報錯的 bug  優化 標題點擊範圍縮小為字體本身 Waline 增加 destroy 調用  </div></div></div></a><a class="pagination-related" href="/posts/4-13-release-notes/" title="Butterfly 4.13 更新日誌"><img class="cover" src="/img/loading.gif" data-lazy-src="https://oss.012700.xyz/butterfly/2024/02/4-13-release-notes.png" alt="cover"><div class="info text-center"><div class="info-1"><div class="info-item-1"><i class="far fa-calendar-alt fa-fw"></i> 2024-02-22</div><div class="info-item-2">Butterfly 4.13 更新日誌</div></div><div class="info-2"><div class="info-item-1">內容 適配 waline v3 適配 artalk 新版  修復 修復文章頁面，twikoo 無法獲取評論數的 bug  優化 首頁多個標籤和分類時，每個都增加標識 文章頁標題改為左邊  </div></div></div></a><a class="pagination-related" href="/posts/5-1-release-notes/" title="Butterfly 5.1 更新日誌"><img class="cover" src="/img/loading.gif" data-lazy-src="https://oss.012700.xyz/butterfly/2024/10/butterfly-docs-5-1-0-release-note.png" alt="cover"><div class="info text-center"><div class="info-1"><div class="info-item-1"><i class="far fa-calendar-alt fa-fw"></i> 2024-10-20</div><div class="info-item-2">Butterfly 5.1 更新日誌</div></div><div class="info-2"><div class="info-item-1">新功能 添加 chart.js 圖表庫（標籤外挂） 適配 Algolia Search 5.0 搜索分頁按鈕圓角化 本地搜索結果列表顯示數字排序 章節導航和相關推薦支持 hover 顯示文章介紹 移除 Daovoice 導航欄添加背景虛化效果 導航欄 hover 效果增加圓角  修復 修復不啟用評論系統時，不蒜子統計不顯示的問題 修復背景漸變色無法生效的問題  改進 説説的標籤可選填 代碼精簡和優化 移動到説説日期，顯示完整的日期時間 説説的時間標籤改為 time 標籤 延遲調用 abcjs 函數以解決渲染問題 調整側邊欄文章分類的字體大小  </div></div></div></a><a class="pagination-related" href="/posts/5-0-release-notes/" title="Butterfly 5.0 更新日誌"><img class="cover" src="/img/loading.gif" data-lazy-src="https://oss.012700.xyz/butterfly/2024/10/butterfly-docs-5-0-release-notes.png" alt="cover"><div class="info text-center"><div class="info-1"><div class="info-item-1"><i class="far fa-calendar-alt fa-fw"></i> 2024-07-17</div><div class="info-item-2">Butterfly 5.0 更新日誌</div></div><div class="info-2"><div class="info-item-1">重大變更由於整合了多個設定並更改了部分設定名稱，升級到 5.0 版本時，請重新設定 _config.yml 檔案。 新增功能與改進 新增 macstyle 設定，取消 mac &#x2F; mac light 主題設定 整合搜尋相關設定 修改程式碼區塊設定 主頁文章新增多種版面配置 新增說說頁面 適配 hexo-blog-encrypt 加密外掛 改善手機端目錄的開啟效果 新增平滑滾動功能 支援以程式碼區塊方式撰寫 mermaid 圖表 可自訂文章標題位置 新增程式碼全螢幕按鈕 友情連結頭像改為圓角設計 優化程式碼，使用 hexo-util 的參數和 hexo 內建參數 可自訂搜尋框提示文字 未設定選單時，不顯示側邊欄目錄和按鈕 螢幕寬度超過 2000px 時，增加卡片高度 根據語言設定調整字型：簡體中文使用雅黑，其他使用正黑體 更新 plugins.yml 全新的側邊欄介面設計 新增 giscus 的 js 設定 調整 utterances js 的設定位置 新增 utterances option 設定 修改 giscus 的主題設定 多個介面元素改為圓角設計 可選擇圓角或直...</div></div></div></a></div></div></div><div class="aside-content" id="aside-content"><div class="card-widget card-info text-center"><div class="avatar-img"><img src="/img/loading.gif" data-lazy-src="/img/butterfly-icon.png" onerror="this.onerror=null;this.src='/img/friend_404.gif'" alt="avatar"/></div><div class="author-info-name">Jerry</div><div class="author-info-description">A Simple and Card UI Design theme for Hexo</div><div class="site-data"><a href="/archives/"><div class="headline">文章</div><div class="length-num">31</div></a><a href="/tags/"><div class="headline">標籤</div><div class="length-num">12</div></a><a href="/categories/"><div class="headline">分類</div><div class="length-num">6</div></a></div><a id="card-info-btn" target="_blank" rel="noopener external nofollow noreferrer" href="https://github.com/jerryc127/hexo-theme-butterfly"><i class="fab fa-github"></i><span>主題 GitHub</span></a><div class="card-info-social-icons"><a class="social-icon" href="mailto:my@crazywong.com" rel="external nofollow noreferrer" target="_blank" title="Email"><i class="fas fa-envelope"></i></a><a class="social-icon" href="/atom.xml" target="_blank" title="RSS"><i class="fas fa-rss"></i></a></div></div><div class="card-widget card-announcement"><div class="item-headline"><i class="fas fa-bullhorn fa-shake"></i><span>公告</span></div><div class="announcement_content">如果你在使用中遇到問題，請到 <a target="_blank" rel="noopener external nofollow noreferrer" href="https://github.com/jerryc127/hexo-theme-butterfly/issues" style="color:#49b1f5">Github Issues</a> 進行反饋，你也可以加入反饋群（掃碼或者點擊圖片跳轉） <div class="aside-qrcode" > <a href="https://h5.qun.qq.com/s/vTHKfqL0nC" rel="external nofollow noreferrer" target="_blank"> <img src="/img/loading.gif" data-lazy-src="/img/qq.jpg" title="QQ 二維碼"></a> <a href="https://t.me/bu2fly" rel="external nofollow noreferrer" target="_blank"> <img src="/img/loading.gif" data-lazy-src="/img/tg.jpg" title="Telegram 二維碼"></a> </div></div></div><div class="card-widget card-docs card-categories"><div class="item-headline"><i class="fas fa-car-side"></i><span>文檔目錄</span></div><div class="item-content"><ul class=card-category-list>
+  <li class=card-category-list-item><a class=card-category-list-link href=/posts/21cfbf15/ >🚀 快速開始</a></li>
+  <li class=card-category-list-item><a class=card-category-list-link href=/posts/dc584b87/ >📑 主題頁面</a></li>
+  <li class=card-category-list-item><a class=card-category-list-link href=/posts/4aa8abbe/ >📌 主題配置</a></li>
+  <li class=card-category-list-item><a class=card-category-list-link href=/posts/ceeb73f/ >⚔️ 標簽外挂</a></li>
+  <li class=card-category-list-item><a class=card-category-list-link href=/posts/98d20436/ >❓ 主題問答</a></li>
+  <li class=card-category-list-item><a class=card-category-list-link href=/posts/4073eda/ >⚡️ 進階教程</a></li>
+</ul>
+</div></div><div class="sticky_layout"><div class="card-widget" id="card-toc"><div class="item-headline"><i class="fas fa-stream"></i><span>目錄</span><span class="toc-percentage"></span></div><div class="toc-content toc-div-class is-expand" style="display:none"><ol class="toc"><li class="toc-item toc-level-2"><a class="toc-link" href="#%E6%88%91%E7%9A%84-15521123768"><span class="toc-number">1.</span> <span class="toc-text">[我的] 15521123768</span></a></li><li class="toc-item toc-level-2"><a class="toc-link" href="#%E5%A4%A7%E5%A7%91%E5%A7%90-19226826268"><span class="toc-number">2.</span> <span class="toc-text">[大姑姐] 19226826268</span></a></li><li class="toc-item toc-level-2"><a class="toc-link" href="#%E4%BA%8C%E5%85%AC-19226828969"><span class="toc-number">3.</span> <span class="toc-text">[二公] 19226828969</span></a></li><li class="toc-item toc-level-2"><a class="toc-link" href="#%E5%A4%A7%E5%A7%91%E5%A7%90-13553904337"><span class="toc-number">4.</span> <span class="toc-text">[大姑姐] 13553904337</span></a></li><li class="toc-item toc-level-2"><a class="toc-link" href="#%E7%BB%86%E5%A7%91%E5%A7%90-15119929910"><span class="toc-number">5.</span> <span class="toc-text">[细姑姐] 15119929910</span></a></li><li class="toc-item toc-level-2"><a class="toc-link" href="#%E6%88%91%E7%9A%84-17603047511"><span class="toc-number">6.</span> <span class="toc-text">[我的] 17603047511</span></a></li><li class="toc-item toc-level-2"><a class="toc-link" href="#%E9%98%BF%E5%AB%B2-18934100034"><span class="toc-number">7.</span> <span class="toc-text">[阿嫲] 18934100034</span></a></li><li class="toc-item toc-level-2"><a class="toc-link" href="#%E9%98%BF%E7%88%B8-13750197298"><span class="toc-number">8.</span> <span class="toc-text">[阿爸] 13750197298</span></a></li><li class="toc-item toc-level-2"><a class="toc-link" href="#%E9%98%BF%E5%A6%88-13415284628"><span class="toc-number">9.</span> <span class="toc-text">[阿妈] 13415284628</span></a></li><li class="toc-item toc-level-2"><a class="toc-link" href="#%E6%88%91%E7%9A%84-19250680640%E3%80%8119250680140%E3%80%8119250669418"><span class="toc-number">10.</span> <span class="toc-text">[我的] 19250680640、19250680140、19250669418</span></a></li><li class="toc-item toc-level-2"><a class="toc-link" href="#%E5%A7%90%E7%9A%84-13602926445"><span class="toc-number">11.</span> <span class="toc-text">[姐的] 13602926445</span></a></li><li class="toc-item toc-level-2"><a class="toc-link" href="#Mermaid"><span class="toc-number">12.</span> <span class="toc-text">Mermaid</span></a></li></ol></div></div><div class="card-widget card-recent-post"><div class="item-headline"><i class="fas fa-history"></i><span>最新文章</span></div><div class="aside-list"><div class="aside-list-item"><a class="thumbnail" href="/posts/yourss/" title="[5] YouRSS"><img src="/img/loading.gif" data-lazy-src="https://oss.012700.xyz/butterfly/2024/11/butterfly-docs-changelog-cover-1.png" onerror="this.onerror=null;this.src='/img/404.jpg'" alt="[5] YouRSS"/></a><div class="content"><a class="title" href="/posts/yourss/" title="[5] YouRSS">[5] YouRSS</a><time datetime="2025-12-11T18:25:23.000Z" title="發表於 2025-12-12 02:25:23">2025-12-12</time></div></div><div class="aside-list-item"><a class="thumbnail" href="/posts/youmodels/" title="[4] 获取models列表"><img src="/img/loading.gif" data-lazy-src="https://oss.012700.xyz/butterfly/2024/11/butterfly-docs-changelog-cover-9.png" onerror="this.onerror=null;this.src='/img/404.jpg'" alt="[4] 获取models列表"/></a><div class="content"><a class="title" href="/posts/youmodels/" title="[4] 获取models列表">[4] 获取models列表</a><time datetime="2025-12-11T18:09:23.000Z" title="發表於 2025-12-12 02:09:23">2025-12-12</time></div></div><div class="aside-list-item"><a class="thumbnail" href="/posts/younb/" title="[2] YouNB"><img src="/img/loading.gif" data-lazy-src="https://oss.012700.xyz/butterfly/2024/11/butterfly-docs-changelog-cover-8.png" onerror="this.onerror=null;this.src='/img/404.jpg'" alt="[2] YouNB"/></a><div class="content"><a class="title" href="/posts/younb/" title="[2] YouNB">[2] YouNB</a><time datetime="2025-12-05T09:03:23.000Z" title="發表於 2025-12-05 17:03:23">2025-12-05</time></div></div><div class="aside-list-item"><a class="thumbnail" href="/posts/youmemo/" title="[3] YouMemo"><img src="/img/loading.gif" data-lazy-src="https://oss.012700.xyz/butterfly/2024/11/butterfly-docs-changelog-cover-6.png" onerror="this.onerror=null;this.src='/img/404.jpg'" alt="[3] YouMemo"/></a><div class="content"><a class="title" href="/posts/youmemo/" title="[3] YouMemo">[3] YouMemo</a><time datetime="2025-12-05T09:03:23.000Z" title="發表於 2025-12-05 17:03:23">2025-12-05</time></div></div><div class="aside-list-item"><a class="thumbnail" href="/posts/address/" title="[1] 地址"><img src="/img/loading.gif" data-lazy-src="https://oss.012700.xyz/butterfly/2024/11/butterfly-docs-changelog-cover-1.png" onerror="this.onerror=null;this.src='/img/404.jpg'" alt="[1] 地址"/></a><div class="content"><a class="title" href="/posts/address/" title="[1] 地址">[1] 地址</a><time datetime="2025-12-03T19:20:23.000Z" title="發表於 2025-12-04 03:20:23">2025-12-04</time></div></div></div></div><div class="card-widget ads-wrap"><ins class="adsbygoogle" style="display:block" data-ad-client="ca-pub-8919908724705274" data-ad-slot="8108145410" data-ad-format="auto" data-full-width-responsive="true"></ins><script>(adsbygoogle=window.adsbygoogle||[]).push({})</script></div></div></div></main><footer id="footer" style="background-image: url(https://oss.012700.xyz/butterfly/2024/11/butterfly-docs-changelog-cover-8.png);"><div class="footer-flex"><div class="footer-flex-items"><div class="footer-flex-item"><div class="footer-flex-title">文檔</div><div class="footer-flex-content"><a href="/posts/21cfbf15/" target="_blank" title="🚀 快速開始">🚀 快速開始</a><a href="/posts/dc584b87/" target="_blank" title="📑 主題頁面">📑 主題頁面</a><a href="/posts/4aa8abbe/" target="_blank" title="📌 主題配置">📌 主題配置</a><a href="/posts/ceeb73f/" target="_blank" title="⚔️ 標簽外挂">⚔️ 標簽外挂</a><a href="/posts/98d20436/" target="_blank" title="❓ 主題問答">❓ 主題問答</a><a href="/posts/4073eda/" target="_blank" title="⚡️ 進階教程">⚡️ 進階教程</a></div></div></div><div class="footer-flex-items"><div class="footer-flex-item"><div class="footer-flex-title">其他</div><div class="footer-flex-content"><a href="/Gallery/" target="_blank" title="圖庫">圖庫</a><a href="/messageboard/" target="_blank" title="留言板">留言板</a><a href="/talking/" target="_blank" title="說說">說說</a><a href="/link/" target="_blank" title="示例">示例</a><a href="/links/" target="_blank" title="友链">友链</a></div></div></div><div class="footer-flex-items"><div class="footer-flex-item"><div class="footer-flex-title">框架</div><div class="footer-flex-content"><a href="https://hexo.io/zh-cn/" rel="external nofollow noreferrer" target="_blank" title="Hexo">Hexo</a><a href="https://butterfly.js.org/" target="_blank" title="Butterfly">Butterfly</a></div></div></div><div class="footer-flex-items"><div class="footer-flex-item"><div class="footer-flex-title">語言</div><div class="footer-flex-content"><a href="/en/" target="_blank" title="English">English</a><a href="/" target="_blank" title="中文">中文</a></div></div></div></div><div class="footer-other"><div class="footer-copyright"><span class="copyright">&copy;&nbsp;2019 - 2026 By Jerry</span><span class="framework-info"><span class="footer-separator">|</span><span>框架 </span><a target="_blank" rel="noopener external nofollow noreferrer" href="https://hexo.io">Hexo 8.1.1</a><span class="footer-separator">|</span><span>主題 </span><a target="_blank" rel="noopener external nofollow noreferrer" href="https://github.com/jerryc127/hexo-theme-butterfly">Butterfly 5.5.2</a></span></div></div></footer></div><div id="rightside"><div id="rightside-config-hide"><button id="readmode" type="button" title="閱讀模式"><i class="fas fa-book-open"></i></button><button id="darkmode" type="button" title="切換日夜模式"><i class="fas fa-adjust"></i></button><button id="hide-aside-btn" type="button" title="單欄與雙欄切換"><i class="fas fa-arrows-alt-h"></i></button></div><div id="rightside-config-show"><button id="rightside-config" type="button" title="設定"><i class="fas fa-cog fa-spin"></i></button><button class="close" id="mobile-toc-button" type="button" title="目錄"><i class="fas fa-list-ul"></i></button><button id="translateLink" type="button" title="簡繁轉換">簡</button><button id="go-up" type="button" title="回到頂部"><span class="scroll-percent"></span><i class="fas fa-arrow-up"></i></button></div></div><div><script src="https://jsd.012700.xyz/npm/hexo-theme-butterfly/source/js/utils.min.js"></script><script src="https://jsd.012700.xyz/npm/hexo-theme-butterfly/source/js/main.min.js"></script><script src="https://jsd.012700.xyz/npm/hexo-theme-butterfly/source/js/tw_cn.min.js"></script><script src="https://jsd.012700.xyz/npm/@fancyapps/ui/dist/fancybox/fancybox.umd.min.js"></script><script src="https://jsd.012700.xyz/npm/instant.page/instantpage.min.js" type="module"></script><script src="https://jsd.012700.xyz/npm/vanilla-lazyload/dist/lazyload.iife.min.js"></script><div class="js-pjax"><script>(() => {
+  const runMermaid = ele => {
+    window.loadMermaid = true
+    const theme = document.documentElement.getAttribute('data-theme') === 'dark' ? 'dark' : 'default'
+
+    ele.forEach((item, index) => {
+      const mermaidSrc = item.firstElementChild
+      const config = mermaidSrc.dataset.config ? JSON.parse(mermaidSrc.dataset.config) : {}
+      if (!config.theme) {
+        config.theme = theme
+      }
+      const mermaidThemeConfig = `%%{init: ${JSON.stringify(config)}}%%\n`
+      const mermaidID = `mermaid-${index}`
+      const mermaidDefinition = mermaidThemeConfig + mermaidSrc.textContent
+
+      const renderFn = mermaid.render(mermaidID, mermaidDefinition)
+      const renderMermaid = svg => {
+        mermaidSrc.insertAdjacentHTML('afterend', svg)
+      }
+
+      // mermaid v9 and v10 compatibility
+      typeof renderFn === 'string' ? renderMermaid(renderFn) : renderFn.then(({ svg }) => renderMermaid(svg))
+    })
+  }
+
+  const codeToMermaid = () => {
+    const codeMermaidEle = document.querySelectorAll('pre > code.mermaid')
+    if (codeMermaidEle.length === 0) return
+
+    codeMermaidEle.forEach(ele => {
+      const preEle = document.createElement('pre')
+      preEle.className = 'mermaid-src'
+      preEle.hidden = true
+      preEle.textContent = ele.textContent
+      const newEle = document.createElement('div')
+      newEle.className = 'mermaid-wrap'
+      newEle.appendChild(preEle)
+      ele.parentNode.replaceWith(newEle)
+    })
+  }
+
+  const loadMermaid = () => {
+    if (true) codeToMermaid()
+    const $mermaid = document.querySelectorAll('#article-container .mermaid-wrap')
+    if ($mermaid.length === 0) return
+
+    const runMermaidFn = () => runMermaid($mermaid)
+    btf.addGlobalFn('themeChange', runMermaidFn, 'mermaid')
+    window.loadMermaid ? runMermaidFn() : btf.getScript('https://jsd.012700.xyz/npm/mermaid/dist/mermaid.min.js').then(runMermaidFn)
+  }
+
+  btf.addGlobalFn('encrypt', loadMermaid, 'mermaid')
+  window.pjax ? loadMermaid() : document.addEventListener('DOMContentLoaded', loadMermaid)
+})()</script><script>(() => {
+  const applyThemeDefaultsConfig = theme => {
+    if (theme === 'dark-mode') {
+      Chart.defaults.color = "rgba(255, 255, 255, 0.8)"
+      Chart.defaults.borderColor = "rgba(255, 255, 255, 0.2)"
+      Chart.defaults.scale.ticks.backdropColor = "transparent"
+    } else {
+      Chart.defaults.color = "rgba(0, 0, 0, 0.8)"
+      Chart.defaults.borderColor = "rgba(0, 0, 0, 0.1)"
+      Chart.defaults.scale.ticks.backdropColor = "transparent"
+    }
+  }
+
+  // Recursively traverse the config object and automatically apply theme-specific color schemes
+  const applyThemeConfig = (obj, theme) => {
+    if (typeof obj !== 'object' || obj === null) return
+
+    Object.keys(obj).forEach(key => {
+      const value = obj[key]
+      // If the property is an object and has theme-specific options, apply them
+      if (typeof value === 'object' && value !== null) {
+        if (value[theme]) {
+          obj[key] = value[theme] // Apply the value for the current theme
+        } else {
+          // Recursively process child objects
+          applyThemeConfig(value, theme)
+        }
+      }
+    })
+  }
+
+  const runChartJS = ele => {
+    window.loadChartJS = true
+
+    Array.from(ele).forEach((item, index) => {
+      const chartSrc = item.firstElementChild
+      const chartID = item.getAttribute('data-chartjs-id') || ('chartjs-' + index) // Use custom ID or default ID
+      const width = item.getAttribute('data-width')
+      const existingCanvas = document.getElementById(chartID)
+
+      // If a canvas already exists, remove it to avoid rendering duplicates
+      if (existingCanvas) {
+          existingCanvas.parentNode.remove()
+      }
+
+      const chartDefinition = chartSrc.textContent
+      const canvas = document.createElement('canvas')
+      canvas.id = chartID
+
+      const div = document.createElement('div')
+      div.className = 'chartjs-wrap'
+
+      if (width) {
+        div.style.width = width
+      }
+
+      div.appendChild(canvas)
+      chartSrc.insertAdjacentElement('afterend', div)
+
+      const ctx = document.getElementById(chartID).getContext('2d')
+
+      const config = JSON.parse(chartDefinition)
+
+      const theme = document.documentElement.getAttribute('data-theme') === 'dark' ? 'dark-mode' : 'light-mode'
+
+      // Set default styles (initial setup)
+      applyThemeDefaultsConfig(theme)
+
+      // Automatically traverse the config and apply dual-mode color schemes
+      applyThemeConfig(config, theme)
+
+      new Chart(ctx, config)
+    })
+  }
+
+  const loadChartJS = () => {
+    const chartJSEle = document.querySelectorAll('#article-container .chartjs-container')
+    if (chartJSEle.length === 0) return
+
+    window.loadChartJS ? runChartJS(chartJSEle) : btf.getScript('https://jsd.012700.xyz/npm/chart.js/dist/chart.umd.min.js').then(() => runChartJS(chartJSEle))
+  }
+
+  // Listen for theme change events
+  btf.addGlobalFn('themeChange', loadChartJS, 'chartjs')
+  btf.addGlobalFn('encrypt', loadChartJS, 'chartjs')
+
+  window.pjax ? loadChartJS() : document.addEventListener('DOMContentLoaded', loadChartJS)
+})()</script></div><script>window.newestComments = {
+  changeContent: content => {
+    if (content === '') return content
+
+    content = content.replace(/<img.*?src="(.*?)"?[^\>]+>/ig, '[圖片]') // replace image link
+    content = content.replace(/<a[^>]+?href=["']?([^"']+)["']?[^>]*>([^<]+)<\/a>/gi, '[連結]') // replace url
+    content = content.replace(/<pre><code>.*?<\/pre>/gi, '[代碼]') // replace code
+    content = content.replace(/<code>.*?<\/code>/gi, '[代碼]') // replace code
+    content = content.replace(/<[^>]+>/g, "") // remove html tag
+
+    if (content.length > 150) {
+      content = content.substring(0, 150) + '...'
+    }
+    return content
+  },
+
+  generateHtml: (array, ele) => {
+    let result = ''
+
+    if (array.length) {
+      for (let i = 0; i < array.length; i++) {
+        result += '<div class="aside-list-item">'
+
+        if (true && array[i].avatar) {
+          const imgAttr = 'data-lazy-src'
+          const lazyloadNative = ''
+          result += `<a href="${array[i].url}" class="thumbnail"><img ${imgAttr}="${array[i].avatar}" alt="${array[i].nick}" ${lazyloadNative}></a>`
+        }
+
+        result += `<div class="content">
+        <a class="comment" href="${array[i].url}" title="${array[i].content}">${array[i].content}</a>
+        <div class="name"><span>${array[i].nick} / </span><time datetime="${array[i].date}">${btf.diffDate(array[i].date, true)}</time></div>
+        </div></div>`
+      }
+    } else {
+      result += '暫無評論'
+    }
+
+    ele.innerHTML = result
+    window.lazyLoadInstance && window.lazyLoadInstance.update()
+    window.pjax && window.pjax.refresh(ele)
+  },
+
+  newestCommentInit: (name, getComment) => {
+    const $dom = document.querySelector('#card-newest-comments .aside-list')
+    if ($dom) {
+      const data = btf.saveToLocal.get(name)
+      if (data) {
+        newestComments.generateHtml(JSON.parse(data), $dom)
+      } else {
+        getComment($dom)
+      }
+    }
+  },
+
+  run: (name, getComment) => {
+    newestComments.newestCommentInit(name, getComment)
+    btf.addGlobalFn('pjaxComplete', () => newestComments.newestCommentInit(name, getComment), name)
+  }
+}</script><script>window.addEventListener('load', () => {
+  const keyName = 'artalk-newest-comments'
+  const { changeContent, generateHtml, run } = window.newestComments
+
+  const getAvatarValue = async () => {
+    const predefinedAvatarCdn = ''
+    const predefinedAvatarDefault = ''
+
+    const avatarDefaultFormat = e => e.startsWith('d=') ? e : `d=${e}`
+
+    if (predefinedAvatarCdn && predefinedAvatarDefault) {
+      return { avatarCdn: predefinedAvatarCdn, avatarDefault: avatarDefaultFormat(predefinedAvatarDefault) }
+    }
+
+    try {
+      const res = await fetch('https://artalk.crazywong.com/api/v2/conf')
+      const result = await res.json()
+      const { mirror, params, default: defaults } = result.frontend_conf.gravatar
+      const avatarCdn = predefinedAvatarCdn || mirror
+      let avatarDefault = avatarDefaultFormat(predefinedAvatarDefault || params || defaults)
+      return { avatarCdn, avatarDefault}
+    } catch (e) {
+      console.error(e)
+      return { avatarCdn: predefinedAvatarCdn, avatarDefault: avatarDefaultFormat(predefinedAvatarDefault) }
+    }
+  }
+
+  const searchParams = new URLSearchParams({
+    'site_name': 'Butterfly-Docs',
+    'limit': '12', // Fetch more comments to filter pending comments
+  })
+
+  const getComment = async (ele) => {
+    try {
+      const res = await fetch(`https://artalk.crazywong.com/api/v2/stats/latest_comments?${searchParams}`)
+      const result = await res.json()
+      const { avatarCdn, avatarDefault } = await getAvatarValue()
+      const artalk = result.data
+        .filter(e => !e.is_pending) // Filter pending comments
+        .slice(0, 6) // Limit the number of comments
+        .map(e => {
+          const avatar = avatarCdn && e.email_encrypted ? `${avatarCdn}${e.email_encrypted}?${avatarDefault}` : ''
+          return {
+            'avatar': avatar,
+            'content': changeContent(e.content_marked),
+            'nick': e.nick,
+            'url': e.page_url,
+            'date': e.date,
+          }
+        })
+      btf.saveToLocal.set(keyName, JSON.stringify(artalk), 5/(60*24))
+      generateHtml(artalk, ele)
+    } catch (e) {
+      console.log(e)
+      ele.textContent= "無法取得評論，請確認配置是否正確"
+    }
+  }
+
+  run(keyName, getComment)
+})</script><script data-pjax src="/self/btf.js"></script><script defer="defer" id="ribbon" src="https://jsd.012700.xyz/npm/butterfly-extsrc/dist/canvas-ribbon.min.js" size="150" alpha="0.6" zIndex="-1" mobile="false" data-click="false"></script><script src="https://jsd.012700.xyz/npm/pjax/pjax.min.js"></script><script>(() => {
+  const pjaxSelectors = ["head > title","#config-diff","#body-wrap","#rightside-config-hide","#rightside-config-show",".js-pjax"]
+
+  window.pjax = new Pjax({
+    elements: 'a:not([target="_blank"])',
+    selectors: pjaxSelectors,
+    cacheBust: false,
+    analytics: false,
+    scrollRestoration: false
+  })
+
+  const triggerPjaxFn = (val) => {
+    if (!val) return
+    Object.values(val).forEach(fn => {
+      try {
+        fn()
+      } catch (err) {
+        console.debug('Pjax callback failed:', err)
+      }
+    })
+  }
+
+  document.addEventListener('pjax:send', () => {
+    // removeEventListener
+    btf.removeGlobalFnEvent('pjaxSendOnce')
+    btf.removeGlobalFnEvent('themeChange')
+
+    // reset readmode
+    const $bodyClassList = document.body.classList
+    if ($bodyClassList.contains('read-mode')) $bodyClassList.remove('read-mode')
+
+    triggerPjaxFn(window.globalFn.pjaxSend)
+  })
+
+  document.addEventListener('pjax:complete', () => {
+    btf.removeGlobalFnEvent('pjaxCompleteOnce')
+    document.querySelectorAll('script[data-pjax]').forEach(item => {
+      const newScript = document.createElement('script')
+      const content = item.text || item.textContent || item.innerHTML || ""
+      Array.from(item.attributes).forEach(attr => newScript.setAttribute(attr.name, attr.value))
+      newScript.appendChild(document.createTextNode(content))
+      item.parentNode.replaceChild(newScript, item)
+    })
+
+    triggerPjaxFn(window.globalFn.pjaxComplete)
+  })
+
+  document.addEventListener('pjax:error', e => {
+    if (e.request.status === 404) {
+      const usePjax = true
+      true
+        ? (usePjax ? pjax.loadUrl('/404') : window.location.href = '/404')
+        : window.location.href = e.request.responseURL
+    }
+  })
+})()</script><script>(() => {
+  const option = null
+  const config = {"site_uv":true,"site_pv":true,"page_pv":true,"token":"qTvz1SkmPDt785fgh6BpiA5qiFFIVUwxj8Ft+rPW+cdN59v1hXjwRgSmy0+ji9m+oLlcxvo2NfDSMa6epVl3NTlsN3ejCIwWeP8Y51aEJ0Sbem4UexGmJLspB7AkOBId2SdtT6QWEBlGmFIIQgchQ2zAKYxTmc/kpBED5aLSr+3uvmQ9/G7FJQeVFpveDkK0xM1hu36xq4a6/FSeROxtoEp5zabzTWiYTlLsQzIl/NlELnCq3nxK+oo/vl3UQo/oM/rae/gJX/MaVKsgIUCd2ABJogNkx2KTenBIBpbPki5FzOgPh6/z4GPa4HvhNO51DDVG1SEQZooqEYmt/gnybLBWFbN+7liZWw=="}
+
+  const runTrack = () => {
+    if (typeof umami !== 'undefined' && typeof umami.track === 'function') {
+      umami.track(props => ({ ...props, url: window.location.pathname, title: GLOBAL_CONFIG_SITE.title }))
+    } else {
+      console.warn('Umami Analytics: umami.track is not available')
+    }
+  }
+
+  const loadUmamiJS = () => {
+    btf.getScript('https://umami.012700.xyz/script.js', {
+      'data-website-id': '2a796d6c-6499-42d8-8eb4-d9a2930b0ff3',
+      'data-auto-track': 'false',
+      ...option
+    }).then(() => {
+      runTrack()
+    }).catch(error => {
+      console.error('Umami Analytics: Error loading script', error)
+    })
+  }
+
+  const getData = async (isPost) => {
+    try {
+      const now = Date.now()
+      const keyUrl = isPost ? `&url=${window.location.pathname}` : ''
+      const headerList = { 'Accept': 'application/json' }
+
+      if (true) {
+        headerList['Authorization'] = `Bearer ${config.token}`
+      } else {
+        headerList['x-umami-api-key'] = config.token
+      }
+
+      const res = await fetch(`https://umami.012700.xyz/api/websites/2a796d6c-6499-42d8-8eb4-d9a2930b0ff3/stats?startAt=0000000000&endAt=${now}${keyUrl}`, {
+        method: "GET",
+        headers: headerList
+      })
+
+      if (!res.ok) {
+        throw new Error(`HTTP error! status: ${res.status}`)
+      }
+
+      return await res.json()
+    } catch (error) {
+      console.error('Umami Analytics: Failed to fetch data', error)
+      throw error
+    }
+  }
+
+  const insertData = async () => {
+    try {
+      if (GLOBAL_CONFIG_SITE.pageType === 'post' && config.page_pv) {
+        const pagePV = document.getElementById('umamiPV')
+        if (pagePV) {
+          const data = await getData(true)
+          if (data && data.pageviews && typeof data.pageviews.value !== 'undefined') {
+            pagePV.textContent = data.pageviews.value
+          } else {
+            console.warn('Umami Analytics: Invalid page view data received')
+          }
+        }
+      }
+
+      if (config.site_uv || config.site_pv) {
+        const data = await getData(false)
+
+        if (config.site_uv) {
+          const siteUV = document.getElementById('umami-site-uv')
+          if (siteUV && data && data.visitors && typeof data.visitors.value !== 'undefined') {
+            siteUV.textContent = data.visitors.value
+          } else if (siteUV) {
+            console.warn('Umami Analytics: Invalid site UV data received')
+          }
+        }
+
+        if (config.site_pv) {
+          const sitePV = document.getElementById('umami-site-pv')
+          if (sitePV && data && data.pageviews && typeof data.pageviews.value !== 'undefined') {
+            sitePV.textContent = data.pageviews.value
+          } else if (sitePV) {
+            console.warn('Umami Analytics: Invalid site PV data received')
+          }
+        }
+      }
+    } catch (error) {
+      console.error('Umami Analytics: Failed to insert data', error)
+    }
+  }
+
+  btf.addGlobalFn('pjaxComplete', runTrack, 'umami_analytics_run_track')
+  btf.addGlobalFn('pjaxComplete', insertData, 'umami_analytics_insert')
+
+
+  loadUmamiJS()
+
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', insertData)
+  } else {
+    setTimeout(insertData, 100)
+  }
+})()</script><div id="local-search"><div class="search-dialog"><nav class="search-nav"><span class="search-dialog-title">搜尋</span><i class="fas fa-spinner fa-pulse" id="loading-status" hidden="hidden"></i><button class="search-close-button"><i class="fas fa-times"></i></button></nav><div class="text-center" id="loading-database"><i class="fas fa-spinner fa-pulse"></i><span>  正在加載數據庫</span></div><div class="local-search-input"><input placeholder="搜尋文章" type="text"/></div><hr/><div id="local-search-results"></div><div class="ais-Pagination" id="local-search-pagination" style="display:none;"><ul class="ais-Pagination-list"></ul></div><div id="local-search-stats"></div></div><div id="search-mask"></div><script src="https://jsd.012700.xyz/npm/hexo-theme-butterfly/source/js/search/local-search.min.js"></script></div></div></body></html>
